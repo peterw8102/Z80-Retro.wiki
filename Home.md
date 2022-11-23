@@ -12,5 +12,5 @@ Software pages:
 + [ZLib](ZLib)
 + [ZLoader](ZLoader)
 + [CP/M](CPM)
-+ [Microsoft Basic](Microsoft Basic)
++ [Microsoft Basic](Microsoft-Basic)
 
