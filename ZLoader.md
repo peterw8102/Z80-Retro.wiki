@@ -17,6 +17,7 @@ The loader provides the following user features:
 Topics:
 + [Boot process](ZLoader-Boot-Process)
 + [Memory management](Memory-Management)
++ [Services](Services)
 
 **Status**: ZLoader is an evolving application that's grown somewhat along with the hardware. It needs a fairly thorough restructure and simplification so expect changes! There are a number of features that are required but not yet available:
 
