@@ -13,7 +13,7 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 
 ## General H/W Control Registers
 
-### Port 64
+### Port 64 (output)
 
 |Bit|Description|
 |--|-----------------------------------------------------|
@@ -25,6 +25,20 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 |5|SPI_S3/LED3 - uncommitted SPI device select|
 |6|SPI_S4/LED4 - uncommitted SPI device select|
 |7|SPI_S5/LED5 - uncommitted SPI device select|
+
+### Port 64 (input)
+
+|Bit|Name|Description|
+|--|-----|------------------------------------------------|
+|0|MISO| Input data bit for the SPI interface |
+|1|i2cDA| Input data bit for the i2c interface |
+|2|i2cCL| Input value of the i2c clock |
+|3|CARD1| Low if SDCard 1 contains an SDCard |
+|4|CARD2| Low if SDCard 2 contains an SDCard |
+|5|DIP0 | DIP Switch bit 0 |
+|6|DIP1 | DIP Switch bit 1 |
+|7|DIP2 | DIP Switch bit 2 |
+
 
 ### Port 68/69 (SPI Output)
 
