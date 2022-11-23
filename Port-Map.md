@@ -4,6 +4,8 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 
 **NOTE** after a reset memory paging is disabled. This usually means the first 64K of Flash memory is mapped into the Z80 memory map. The ZLoader code copies itself to RAM, enables memory paging and maps RAM into the Z80.
 
+**NOTE** these registers are write only. There's no mechanism to read the currently configured memory pages.
+
 |Port|Description|
 |--|-----------------------------------------------------|
 |60|Block to map to the first 16K of Z80 physical memory (page 0)|
