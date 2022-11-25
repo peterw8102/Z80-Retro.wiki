@@ -1,4 +1,4 @@
-[Home](https://github.com/peterw8102/Z80-Retro/wiki)
+## [Home](https://github.com/peterw8102/Z80-Retro/wiki)
 
 ## Hardware
 + [Jumpers](Hardware-Jumpers)
@@ -11,3 +11,5 @@
 + [CP/M](CPM)
 + [Microsoft Basic](Microsoft-Basic)
 
+## Tools
++ [Font Editor](Font-Editor)
