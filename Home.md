@@ -4,6 +4,7 @@ This repo provides software and information supporting my [Z80 retro computer bo
 
 Hardware pages:
 
++ [Hardware Overview](Hardware-Overview)
 + [Hardware Jumpers](Hardware-Jumpers)
 + [I/O Port Map](Port-Map)
 + [Memory Map/Memory Management](Memory-Map)
