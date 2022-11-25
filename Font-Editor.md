@@ -9,4 +9,4 @@ To use the editor just open `font-editor.html` in the Google Chrome browser. It'
 + Edit groups of characters as a 'sprite', eg a 4x8 spaceship (!)
 + Persists character set in Chrome persistent store.
 
-Code is in the `[font-edit](https://github.com/peterw8102/Z80-Retro/tree/master/font-edit)` directory, which includes a sample character set. This basic character set can be included into the Flash device and be loaded by ZLoader.
+Code is in the [`font-edit`](https://github.com/peterw8102/Z80-Retro/tree/master/font-edit) directory, which includes a sample character set. This basic character set can be included into the Flash device and be loaded by ZLoader.
