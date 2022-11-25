@@ -14,3 +14,4 @@ Software pages:
 + [CP/M](CPM)
 + [Microsoft Basic](Microsoft-Basic)
 
+Note: The video card includes some programmable GAL devices. The code to be written to these devices are held separately in the [`vga-video` respository](https://github.com/peterw8102/vga-video).
