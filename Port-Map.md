@@ -15,18 +15,19 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 
 ## General H/W Control Registers
 
-### Port 64 (output)
+### Port 64/65 (output)
 
 |Bit|Description|
 |--|-----------------------------------------------------|
 |0|controls whether page mapping is enabled. It is **not** after a reset. Writing 1 to this port enables block mapping into memory pages|
 |1|i2c data output|
 |2|SDCard 1 select (SPI_S1) and LED1 (SDCard 1)|
-|3|I2C Clock|
-|4|SDCard 2 select (SPI_S2) and LED2 (SDCard 2) |
-|5|SPI_S3/LED3 - uncommitted SPI device select|
-|6|SPI_S4/LED4 - uncommitted SPI device select|
-|7|SPI_S5/LED5 - uncommitted SPI device select|
+|3|SDCard 2 select (SPI_S2) and LED2 (SDCard 2) |
+|4|SPI_S3/LED3 - uncommitted SPI device select|
+|5|SPI_S4/LED4 - uncommitted SPI device select|
+|6|SPI_S5/LED5 - uncommitted SPI device select|
+
+**NOTE:** The i2c **clock** is wired to A0. To write out a single bit to the i2c interface first write to bit 1 on port 64h *and then* write the same value to port 65h. This will transition the i2c clock and stroke a single bit.
 
 ### Port 64 (input)
 
