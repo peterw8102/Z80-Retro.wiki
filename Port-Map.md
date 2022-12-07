@@ -53,7 +53,7 @@ Both port 68 and 69 reference the same output port and controls the SPI output. 
 ## General H/W Control Register 2
 
 |Port|Bit|Description|
-|--|-----------------------------------------------------|
+|----|---|-----------------------------------------------------|
 |64|0|controls whether page mapping is enabled. It is **not** after a reset. Writing 1 to this port enables block mapping into memory pages|
 |64|1|i2c data output|
 |64|2|SDCard 1 select (SPI_S1) and LED1 (SDCard 1)|
