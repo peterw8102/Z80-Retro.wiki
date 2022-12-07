@@ -50,15 +50,6 @@ Both port 68 and 69 reference the same output port and controls the SPI output. 
 |--|-----------------------------------------------------|
 |0|SPI data line|
 
-## General H/W Control Register 2
-
-|Port|Bit|Description|
-|----|---|-----------------------------------------------------|
-|64|0|controls whether page mapping is enabled. It is **not** after a reset. Writing 1 to this port enables block mapping into memory pages|
-|64|1|i2c data output|
-|64|2|SDCard 1 select (SPI_S1) and LED1 (SDCard 1)|
-|64|3|I2C Clock|
-
 ## Z80 CTC - Counter Timer Chip
 
 For details on programming this device reference the [Z80 Peripheral User Manual](http://www.z80.info/zip/um0081.pdf).
