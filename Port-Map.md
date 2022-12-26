@@ -36,12 +36,13 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 |0|MISO| Input data bit for the SPI interface |
 |1|i2cDA| Input data bit for the i2c interface |
 |2|i2cCL| Input value of the i2c clock |
-|3|CARD1| Low if SDCard 1 contains an SDCard |
-|4|CARD2| Low if SDCard 2 contains an SDCard |
+|3|CARD1| High if SDCard 1 contains an SDCard (see below) |
+|4|CARD2| High if SDCard 2 contains an SDCard (see below) |
 |5|DIP0 | DIP Switch bit 0 |
 |6|DIP1 | DIP Switch bit 1 |
 |7|DIP2 | DIP Switch bit 2 |
 
+**NOTE:** If the SDCard adaptor is NOT present then the CARDx signals will also be high. There's no way to distinguish between adaptor missing or adaptor present and card installed. Generally there should *always* be an adaptor inserted into the SDCard 0 slot.
 
 ### Port 68/69 (SPI Output)
 
