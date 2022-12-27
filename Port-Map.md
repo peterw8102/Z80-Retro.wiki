@@ -2,16 +2,20 @@ The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has th
 
 ## Memory page management
 
-**NOTE** after a reset memory paging is disabled. This usually means the first 64K of Flash memory is mapped into the Z80 memory map. The ZLoader code copies itself to RAM, enables memory paging and maps RAM into the Z80.
+The hardware supports a logical address space of 4MB comprising 256x16K memory pages. The 16bit/64K address space is split into 4x16K blocks. Any of the 256 pages can be mapped into any of the 4 physical address blocks. The base CPU card comprises 512K of flash and 512K of static RAM, 32 pages each. After power-on/reset the hardware page select is disabled and (usually*) the first four pages of Flash memory are mapped into the Z80 address space.
+
+**NOTE** * There is a jumper on the card to select whether Flash or SRAM is mapped to the Z80 after a reset. I previously used the SRAM first and used a Raspberry Pi to take control of the bus and write code directly into the RAM. I don't use this now that I've enough software and a Flash programmer!
+
+**NOTE** after a reset memory paging is disabled. This usually means the first 64K of Flash memory is mapped into the Z80 memory map. The ZLoader code copies itself to RAM, enables memory paging and maps RAM into the Z80 address space.
 
 **NOTE** these registers are write only. There's no mechanism to read the currently configured memory pages.
 
 |Port|Description|
 |--|-----------------------------------------------------|
-|60|Block to map to the first 16K of Z80 physical memory (page 0)|
-|61|Block to map to the second 16K of Z80 physical memory (page 1)|
-|62|Block to map to the third 16K of Z80 physical memory (page 2)|
-|63|Block to map to the fourth 16K of Z80 physical memory (page 3)|
+|60|Page to map to the first 16K block of Z80 physical memory (block 0)|
+|61|Page to map to the second 16K block of Z80 physical memory (block 1)|
+|62|Page to map to the third 16K block of Z80 physical memory (block 2)|
+|63|Page to map to the fourth 16K block of Z80 physical memory (block 3)|
 
 ## General H/W Control Registers
 
