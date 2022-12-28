@@ -8,7 +8,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 |-----------------|-----------------|
 | BO              | Boot from Raspberry Pi. Loads the default image configured on the Pi. Download is via the block protocol.|
 | BO-             | As BO but don't execute the code |
-| BOS?            | List executable images registered on the SDCard |
+| BOS?            | List executable images registered on the SDCard (Note 4) |
 | BOS [n]         | Boot one of the SDCard images (default to the first image) |
 | BOS- [n]        | As BOS but don't execute the loaded code |
 | C               | Show configuration parameters stored in the RTC NVRAM |
@@ -42,6 +42,8 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 **Note 2**: ZLoader supports logical drives named A thru P. Each of these logical letters can be mapped to any 4MB 'page' on the SDCard. By default letter A addresses the second 4MB on the card, leter B the third 4MB etc.
 
 **Note 3:** The first 4MB of space of the SDCard is reserved for use by ZLoader to store configuration data and things like boot tables.
+
+**Note 4** ZLoader reserves the first 4MB of SDCard storage or its own use. The first 512 bytes is used for a 'boot table'. This allows executable images such as CP/M to be installed on the SDCard and loaded/run into memory.
 
 Table 2: Debug commands. In debug the following commands override the commands above:
 
