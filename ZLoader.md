@@ -1,4 +1,4 @@
-ZLoader is a low level 'monitor' programme that can be used to provide a base operating environment for other applications. The code structure is document along with the code [in the `zloader` directory in the Git repository](https://github.com/peterw8102/Z80-Retro/tree/master/zloader).
+ZLoader is a low level 'monitor' programme that can be used to provide a base operating environment for other applications. The code structure is documented along with the code [in the `zloader` directory in the Git repository](https://github.com/peterw8102/Z80-Retro/tree/master/zloader).
 
 These Wiki pages document how the system works rather than discussions of the code.
 
