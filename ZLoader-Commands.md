@@ -29,9 +29,19 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | P [blk=page]    | Display and optionally change application memory page mapping. `blk` is 0-3, `page` is 0-FF (hex) |
 | SM              | Display the current logical drive mappings. Each drive is 4MB and mapped to one of the logical drives A-P |
 | SM drv dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) |
-| SD sect:drv     | Dump `sect` sector (512 bytes) from logical drive `drv` (A-P)
-| SD sect         | Dump absolute sector `sect` (starting from zero, each sector is 512 bytes)
+| SD sadr         | Dump `sect` sector (512 bytes) - see note 1 for description of SDCard addresses
+| SW sadr
 | T               | Toggle between command and debug modes |
+| W sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. |
+
+**Note 1**: `sadr` is _either_ an absolute sector address or a sector offset from a logical drive:
+
++ Sector address: 32 bit hex number n the SDCard, eg `1F` addresses the 512 bytes from 3E00 to 3FFF.
++ Relative address: `sector:drive` where _sector_ is the sector offset from the start of the mapped drive and `drive` is the mapped drive letter A-P
+
+**Note 2**: ZLoader supports logical drives named A thru P. Each of these logical letters can be mapped to any 4MB 'page' on the SDCard. By default letter A addresses the second 4MB on the card, leter B the third 4MB etc.
+
+**Note 3:** The first 4MB of space of the SDCard is reserved for use by ZLoader to store configuration data and things like boot tables.
 
 Table 2: Debug commands. In debug the following commands override the commands above:
 
