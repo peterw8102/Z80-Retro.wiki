@@ -10,6 +10,9 @@
 + [ZLib](ZLib)
 + [ZLoader](ZLoader)
   + [ZLoader Commands](ZLoader-Commands)
+  + [Boot process](ZLoader-Boot-Process)
+  + [Memory management](Memory-Management)
+  + [Services](Services)
 + [CP/M](CPM)
 + [Microsoft Basic](Microsoft-Basic)
 
