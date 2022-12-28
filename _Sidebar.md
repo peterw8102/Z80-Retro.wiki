@@ -9,6 +9,7 @@
 ## Software
 + [ZLib](ZLib)
 + [ZLoader](ZLoader)
+  + [ZLoader Commands](ZLoader-Commands)
 + [CP/M](CPM)
 + [Microsoft Basic](Microsoft-Basic)
 
