@@ -9,7 +9,7 @@
 ## Software
 + [ZLib](ZLib)
 + [ZLoader](ZLoader)
-  + [ZLoader Commands](ZLoader-Commands)
+  + [Commands](ZLoader-Commands)
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
   + [Services](Services)
