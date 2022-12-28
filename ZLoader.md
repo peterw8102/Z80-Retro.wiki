@@ -15,6 +15,7 @@ The loader provides the following user features:
 + A basic debugger
 
 Topics:
++ [Command Line](ZLoader-Commands)
 + [Boot process](ZLoader-Boot-Process)
 + [Memory management](Memory-Management)
 + [Services](Services)
