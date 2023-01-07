@@ -16,4 +16,4 @@ Step 2, choosing what to run, is determined by the two lowest order DIP switches
 + 00: Boot into command line
 + 01: Boot from Raspberry Pi
 + 10: Boot from SCard 1
-+ 11: Boot into command line (as 00)
++ 11: Reserved for future use - currently boots into command line (as 00)
