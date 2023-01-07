@@ -6,7 +6,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 
 | Command         | Description     |
 |-----------------|-----------------|
-| BO              | Boot from Raspberry Pi. Loads the default image configured on the Pi. Download is via the block protocol. This is the fastest way to develop new code |
+| BO              | Boot from Raspberry Pi. Loads the default image configured on the Pi. Download is via the block protocol. This is the fastest way to develop new code. |
 | BO-             | As BO but don't execute the code |
 | BOS?            | List executable images registered on the SDCard (Note 4) |
 | BOS [n]         | Boot one of the SDCard images (default to the first image) |
