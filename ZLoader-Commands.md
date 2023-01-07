@@ -1,4 +1,4 @@
-Summary of each of the (current) commands available in ZLoader 1.18.
+Summary of each of the (current) commands available in ZLoader 1.18.4
 
 **NOTE** the current command set is somewhat obscure comprising short character codes, eg `D` for dump memory `DM` for dump memory block, `DI` for disassemble. This worked when there were a limited number of functions however as it's grown the command set has become a bit of a pain to remember, also resulting in somewhat inefficient code. The (hopefully) next version will replace the command parser with a sensible word based system with an 'alias' mechanism so people can add their own short codes.
 
@@ -30,9 +30,11 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | SM              | Display the current logical drive mappings. Each drive is 4MB and mapped to one of the logical drives A-P |
 | SM drv dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) |
 | SD sadr         | Dump `sect` sector (512 bytes) - see note 1 for description of SDCard addresses
-| SW sadr
+| SW sadr         | Write a sector (512 bytes) to an SDCard - see note 1 for description of SDCard addresses
 | T               | Toggle between command and debug modes |
-| W sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. |
+| WI sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. |
+| WB id DELETE    | Delete the identified bootable image record |
+| WB id {desc}    | Add an entry to the bootable image menu. See detailed description to understand {desc} and bootable images |
 
 **Note 1**: `sadr` is _either_ an absolute sector address or a sector offset from a logical drive:
 
