@@ -13,7 +13,7 @@
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
   + [Services](Services)
-+ [CP/M](CPM)
++ [CP/M](CP/M)
   + [Installing](Installing-CP/M)
   + [Useful CP/M programmes](CP/M-Programmes)
   + [Useful CP/M resources](CP/M-Resources)
