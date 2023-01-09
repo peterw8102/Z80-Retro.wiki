@@ -17,4 +17,4 @@ I use the following cross assembler/linker on my Mac almost exclusively. It does
 
 ### Host software
 
-I use hardware flow control and ANSI terminal control sequences. At the moment I use [picoterm](https://github.com/npat-efault/picocom) which was recommended by someone else when I was having problems getting hardware flow control to work on other termianl emulators.
+I use hardware flow control and ANSI terminal control sequences. At the moment I use [picoterm](https://github.com/npat-efault/picocom) which was recommended by someone else when I was having problems getting hardware flow control to work on other termianl emulators. Hardware flow control is ridiculously useful when downloading code at 230400 baud. The Z80 makes a valiant effort to keep up but as soon as it needs to do something with a chunk of data (like write to an SDCard) there's a backlog and you've lost it.
