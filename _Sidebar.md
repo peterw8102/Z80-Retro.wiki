@@ -14,6 +14,9 @@
   + [Memory management](Memory-Management)
   + [Services](Services)
 + [CP/M](CPM)
+  + [Installing](Installing CP/M)
+  + [Useful CP/M programmes](CP/M Programmes)
+  + [Useful CP/M resources]
 + [Microsoft Basic](Microsoft-Basic)
 
 ## Tools
