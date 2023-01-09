@@ -1,6 +1,6 @@
 The CP/M system comprises a custom CP/M BIOS and the BDOS (Basic Disk Operating System) and command line processor, CPP (Console Command Processor).
 
-The Open Source status of CP/M has fairly recently been clarified so I feel safe including the Digital Research portions of the system in this Git repository.
+The [Open Source status of CP/M has fairly recently been clarified](http://www.cpm.z80.de/license.html) so I feel safe including the Digital Research portions of the system in this Git repository.
 
 ## BIOS
 
