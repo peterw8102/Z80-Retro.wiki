@@ -17,4 +17,4 @@ I use the following cross assembler/linker on my Mac almost exclusively. It does
 
 ### Host software
 
-I use hardware flow control and ANSI terminal control sequences. At the moment I use `[picoterm](https://github.com/npat-efault/picocom)` which was recommended by someone else when I was having problems getting hardware flow control to work on other termianl emulators.
+I use hardware flow control and ANSI terminal control sequences. At the moment I use [picoterm](https://github.com/npat-efault/picocom) which was recommended by someone else when I was having problems getting hardware flow control to work on other termianl emulators.
