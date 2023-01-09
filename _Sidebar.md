@@ -15,6 +15,7 @@
   + [Services](Services)
 + [CP/M](CPM)
   + [Installing](Installing-CPM)
+  + [Building](Building-CPM)
   + [Useful CP/M programmes](CPM-Programmes)
   + [Useful CP/M resources](CPM-Resources)
 + [Microsoft Basic](Microsoft-Basic)
