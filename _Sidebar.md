@@ -13,10 +13,10 @@
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
   + [Services](Services)
-+ [CP/M](CP/M)
-  + [Installing](Installing-CP/M)
-  + [Useful CP/M programmes](CP/M-Programmes)
-  + [Useful CP/M resources](CP/M-Resources)
++ [CP/M](CPM)
+  + [Installing](Installing-CPM)
+  + [Useful CP/M programmes](CPM-Programmes)
+  + [Useful CP/M resources](CPM-Resources)
 + [Microsoft Basic](Microsoft-Basic)
 
 ## Tools
