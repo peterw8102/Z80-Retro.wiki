@@ -16,6 +16,7 @@
 + [CP/M](CPM)
   + [Installing](Installing-CPM)
   + [Building](Building-CPM)
+  + [Downloading Apps](CPM-Download)
   + [Useful CP/M programmes](CPM-Programmes)
   + [Useful CP/M resources](CPM-Resources)
 + [Microsoft Basic](Microsoft-Basic)
