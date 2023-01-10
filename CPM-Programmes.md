@@ -1,12 +1,15 @@
-Once you've installed CP/M you're left with an empty disk. You'll need some applications before you can do anything very useful.
+Once you've managed to get `download.com` onto one of your CP/M disks you'll need to start adding applications. There are a number of resources on the net that provide archives of CP/M applications. I've also added a couple of tools specific to this system.
 
-Luckily there are a bunch of sites on the Internet providing archives of old CP/M utilities and applications.
+## MOUNT.COM
 
-## DOWNLOAD.COM
+ZIOS supports 1023 virtual 4MB disks on an SDCard. By default the first 4 virtual disks are mapped to the first 4 logical drives. If you boot CP/M via the `bos` ZLoader command the system will automatically mount the load disk to the first logical drive and will appear as `a:` within CP/M.
 
-This is a simple utility originally written by Grant Searle to stream a sequence of Hex bytes into a file on a CP/M disk. I've modified is slightly. This will be the first thing you want 
+Once in CP/M, `MOUNT.COM` provides a means of mounting any of the 1023 virtual drives into one of the 4 logical drives my CP/M BIOS supports (drives A-B).
 
-I've written a command utility that will take any file and emit a hex stream in the correct format for `download.com`. This is a simple Javascript Node.JS application. The hex is sent to `stdout` so you can capture this into an archive file.
+## Third party sources
 
-## Suitable sources
+The following resources are useful sources of CP/M native applications:
+
++ [RetroBrew Computers](https://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38274845/4200862/index.htm) - list of all the basic applications to get you going.
++ [RomWBW also includes the core commands](https://github.com/wwarthen/RomWBW/tree/master/Source/Images/d_cpm22/u0) along with what I think is an IDE
 
