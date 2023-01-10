@@ -19,6 +19,7 @@
   + [Downloading Apps](CPM-Download)
   + [Useful CP/M programmes](CPM-Programmes)
   + [Useful CP/M resources](CPM-Resources)
+  + [Writing a CP/M application](CPM-Writing-Applications)
 + [Microsoft Basic](Microsoft-Basic)
 
 ## Tools
