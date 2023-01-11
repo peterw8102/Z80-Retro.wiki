@@ -9,10 +9,10 @@
 ## Software
 + [ZLib](ZLib)
 + [ZLoader and ZIOS](ZLoader-and-ZIOS)
+  + [ZIOS Services](Services)
   + [Commands](ZLoader-Commands)
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
-  + [Services](Services)
 + [CP/M](CPM)
   + [Installing](Installing-CPM)
   + [Building](Building-CPM)
