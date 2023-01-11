@@ -1,3 +1,8 @@
+ZLoader really comprises two elements:
+
++ ZIOS - Z80 I/O system. A set of libraries that provide a foundation for building and running other applications
++ ZLoader - a user interface and set of tools, including a debugger, to manage the system
+
 ZLoader is a low level 'monitor' programme that can be used to provide a base operating environment for other applications. The code structure is documented along with the code [in the `zloader` directory in the Git repository](https://github.com/peterw8102/Z80-Retro/tree/master/zloader).
 
 These Wiki pages document how the system works rather than discussions of the code.
