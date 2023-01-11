@@ -8,7 +8,7 @@
 
 ## Software
 + [ZLib](ZLib)
-+ [ZLoader and ZIOS](ZLoader-ZIOS)
++ [ZLoader and ZIOS](ZLoader-and-ZIOS)
   + [Commands](ZLoader-Commands)
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
