@@ -13,3 +13,9 @@ The following resources are useful sources of CP/M native applications:
 + [RetroBrew Computers](https://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38274845/4200862/index.htm) - list of all the basic applications to get you going.
 + [RomWBW also includes the core commands](https://github.com/wwarthen/RomWBW/tree/master/Source/Images/d_cpm22/u0) along with what I think is an IDE
 
+## CP/M CCP replacements
+
++ [Z80CCP](http://8bitstack.co.uk/z80ccp)
++ [XCCP replacement command processor](https://techtinkering.com/articles/xccp-a-shell-extension-for-cpm/)
++ [EPEX Environment Extension](https://techtinkering.com/articles/epex-an-environment-extension-for-cpm/) - alternative to XCCP that provides batch processing, aliases, psuedo directories and search paths.
+
