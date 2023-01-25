@@ -5,6 +5,7 @@
 + [Jumpers](Hardware-Jumpers)
 + [Port Map](Port-Map)
 + [Memory Management](Memory-Map)
++ [Development Hardware](Development-Hardware)
 
 ## Software
 + [ZLib](ZLib)
