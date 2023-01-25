@@ -1,0 +1,11 @@
+## Console connection
+
+You'll need a serial terminal to talk to the system. This is connected to the SIO chip, port A. Unless you happen to have a real VT100 like terminal you'll want to connect via terminal emulator hosted on a PC. Given these no longer have serial ports you'll want a serial to USB converter. There are many of these around however some do and some don't support the RTS/CTS flow control signals. **You will want to get one that supports flow control**. [This is the one that I bought from Amazon and haven't had any problems](https://amzn.to/3ZYMyzE). If you don't have flow control then downloading hex files via the serial port is going to be hard work!
+
+## Raspberry Pi
+
+I connect a Raspberry Pi to the SIO port B and the [ZIOS/ZLoader](ZLoader-and-ZIOS) software supports a fast download process from the Pi making software development on a host computer particularly straightforward.
+
+## SDCard connector
+
+Two SDCards are supported. While you can use the system with no SDCard it's recommended that you install at least card 1. You'll need an adaptor. (This is the card I've used from Mouser)[https://www.mouser.co.uk/ProductDetail/485-254].
