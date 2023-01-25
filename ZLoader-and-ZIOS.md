@@ -30,5 +30,5 @@ Topics:
 + [ ] Code to write to/manage SDCard data (currently it can read data in a specific format)
 + [ ] Replace the Interrupt Mode 0 (IM0) interrupt model with a mode 2 (IM2) vectored interrupts
 + [ ] Make use of the CTC
-+ [ ] Add support for the second SDCard
++ [X] Add support for the second SDCard
 
