@@ -4,9 +4,11 @@ You'll need a serial terminal to talk to the system. This is connected to the SI
 
 Make sure you also use terminal emulation software that allows you to enable hardware flow control. This was something of a problem however I found [picocom](https://github.com/npat-efault/picocom) which works perfectly on my Mac and I believe works on other platforms.
 
+When connecting don't forget that CTA/RTS need to be crossed: the RTS output from the card connects to CTS input on the adaptor and vice-versa.
+
 ## Raspberry Pi
 
-I connect a Raspberry Pi to the SIO port B and the [ZIOS/ZLoader](ZLoader-and-ZIOS) software supports a fast download process from the Pi making software development on a host computer particularly straightforward.
+I connect a Raspberry Pi to the SIO port B and the [ZIOS/ZLoader](ZLoader-and-ZIOS) software supports a fast download process from the Pi making software development on a host computer particularly straightforward. More details will follow.
 
 ## SDCard adaptor
 
