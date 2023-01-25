@@ -53,6 +53,6 @@ paste Intel Hex format version of CP/M here
 ```
 The `F` command clears all application memory to zero. `L` allows you to transfer an Intel hex format file into application memory. Finally `WI` writes data to one of the virtual disks on one of the SDCards. In this case `DB00` and `FE00` are the range of application space memory to write. `0:A` is where to write it (start of the virtual disk  mounted on A). **NOTE:** the range may be different for your version of CP/M.
 
-## Updating the Zloader boot memory
+## Updating the Zloader boot menu
 
 TBA
