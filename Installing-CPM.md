@@ -91,3 +91,38 @@ The flag byte is a bitmask:
 
 Assuming you have the parameters right you now have a functional CP/M system. You can test that it works by using the Zloader `bos X` command where `X` is the ID that you used in the WB command above.
 
+## Install `download.com`
+
+The first application you'll want to install is Grant Searle's `download.com`, the use of which allows you to bootstrap any other application. Get hold of `download.hex`, which is an Intel Hex version of `download.com` (this is currently available in the `cpmtools` directory).
+
+Start up Zloader and do the following:
+
+```
+> F 0 0 0
+> L
+paste the content of `download.hex`
+> BOS n
+CP/M starting...
+a>save 4 download.com
+a>dir
+DOWNLOAD.COM
+```
+
+Where:
++ `F` clears all application space memory to zero
++ `L` loads an Intel hex format image into application memory
++ `BOS` loads CP/M from the SDCard (`n` is the ID that you used with the `WB` command above)
++ `save` is the CP/M CCP built in command to write data from memory onto the SDCard. In this case writing 4x128 byte CP/M sectors to disk
+
+## Loading applications
+
+`download.com` is an efficient way of bulk loading applications onto a CP/M disk. You'll need a suitable package of tools.
+
+The file `images/cpm22apps.pkg` contains a collection of the basics and some of my favourites.
+
+**NOTE:** for download to work effectively you **will need hardware flow control enabled in your terminal emulator**.
+
++ Start CP/M from Zloader with the `bos n` command
++ Once into CP/M (having already installed `download.com` as per the previous section) simply paste the contents of `images/cpm22apps.pkg` into the terminal window
+
+Assuming there are no errors you'll have a bunch of common CP/M tools installed on the A drive.
