@@ -55,4 +55,39 @@ The `F` command clears all application memory to zero. `L` allows you to transfe
 
 ## Updating the Zloader boot menu
 
-TBA
+Zloader manages a boot menu of applications that can be run from the SDCard. The loader knows nothing about the application other than what's in the boot menu structure.
+
+You can see a list of currently installed boot items by entering `bos?` at the Zloader prompt.
+
+To add the CP/M that you've installed into this menu you need the following information:
+
++ Where the code to load exists on the SDCard
++ Where to start loading that image into application memory (0xDB00)
++ How many bytes to load into memory from that starting location (0x2300)
++ The execution address [which can be found in the build instructions](Building-CPM) or the README in the `images` directory (0xF10C)
++ An available boot application ID. List the existing menu items using `bos?` and choose an ID that doesn't appear in the menu
+
+The values in (braces) are the values correct at time of writing but may change as CP/M is updated.
+
+Once you have all this information you can add an entry to the boot menu with:
+
+```
+WB 3 0:A DB00 2300 F10C 01 CP/M
+```
+
+Parameters here are:
++ `3`: the unique ID for this image, as selected above. There will be an error if there's already an image with this ID.
++ `0:A`: Where to load the image from the SDCard. Should match where you placed CP/M in the last section.
++ `DB00`: Where to place loaded data in application memory
++ `2300`: The number of bytes to load into memory
++ `F10C`: The execution address (where to run the code)
++ `01`: Flag byte (see below)
++ `CP/M`: The name of this application. Maximum 8 characters
+
+The flag byte is a bitmask:
+
++ bit 0: Whether this application uses ZIOS (CP/M does)
++ bit 1: Whether ZIOS should intercept `break` characters to return to Zloader. No for CP/M
+
+Assuming you have the parameters right you now have a functional CP/M system. You can test that it works by using the Zloader `bos X` command where `X` is the ID that you used in the WB command above.
+
