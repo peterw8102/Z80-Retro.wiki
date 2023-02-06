@@ -13,3 +13,7 @@ I connect a Raspberry Pi to the SIO port B and the [ZIOS/ZLoader](ZLoader-and-ZI
 ## SDCard adaptor
 
 Two SDCards are supported. While you can use the system with no SDCard it's recommended that you install at least card 1. You'll need an adaptor. [This is the card I've used from Mouser](https://www.mouser.co.uk/ProductDetail/485-254).
+
+## Micro SDCard
+
+The reader's no use without a card. The current software is only compatible with the original SDCard format that used byte addressing so for now you're limited to cards of 2GB or under. [These are the 2GB ones I used from Amazon](https://amzn.to/3Xacwxv).
