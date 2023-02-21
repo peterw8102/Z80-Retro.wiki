@@ -1,12 +1,16 @@
-During boot ZLoader copies itself to the first SRAM block (20h) so applications should avoid using this space.
+During boot ZLoader copies itself and ZIOS into the first two SRAM pages (20h and 21h) so applications should avoid using this space.
 
-Zloader optionally provides a set of core hardware services that *can* be used by applications. They don't need to! if you're writing a new application then decide early on whether you want to make use of these core services. If you do then:
+ZIOS optionally provides a set of core hardware services that *can* be used by applications. They don't need to! If you're writing a new application then decide early on whether you want to make use of these core services. If you do then:
 
 A small amount of space in the first 80h bytes will be used by the loader (I need to document exactly which).
 
-The benefit to applications that want to use hardware via the services can save a significant amount of memory - the implementation resides in the ZLoader page. This is particularly true of access to SDCards.
+The benefit to applications that want to use hardware via the services can save a significant amount of memory - the implementation resides in the ZIOS reserved pages. This is particularly true of access to SDCards which can be complicated to re-create (but feel free to hack my code in `zlib` to create your own).
 
-**`RST 30h` is reserved for accessing the services.**. The `C` register identifies the service required:
+**`RST 30h` is reserved for accessing the services.**. Alternatively, if your application wants to make use of the 30h RST address then you can alternatively `CALL $FE00`. 
+
+All of the documentation in this Wiki assumes you're using the RST 30h entry point to ZIOS.
+
+The `C` register identifies the service required:
 
 0. Return to the ZLoader UI
 1. Select RAM page
