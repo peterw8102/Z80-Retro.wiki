@@ -10,7 +10,7 @@ The benefit to applications that want to use hardware via the services can save 
 
 All of the documentation in this Wiki assumes you're using the RST 30h entry point to ZIOS.
 
-The `C` register identifies the service required:
+Services are identified by a command code passed in the `C` register. The authoritative list of services can be found in `zios/api.asm` and applications should include that file for the most recent service list. Current commands:
 
 0. Return to the ZLoader UI
 1. Select RAM page
