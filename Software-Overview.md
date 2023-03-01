@@ -2,7 +2,7 @@ The main software for this build is structured into three components:
 
 + a hardware library: [ZLib](ZLib)
 + a hardware I/O system: [ZIOS](ZIOS)
-+ a user interface: [ZLoader]
++ a user interface: [ZLoader](ZLoader)
 
 ## [ZLib](ZLib)
 
