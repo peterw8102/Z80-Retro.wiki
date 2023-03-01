@@ -19,16 +19,18 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | DT [datetime]   | Display (set) the date/time from the RTC. Date/time format: See below |
 | D               | Dump the next memory block in the same mode as the last D command (DI/DM)
 | F add len val   | Fill `len` bytes from address `add` with value `val` |
+| FI              | Display the ID of the onboard 512KB flash device |
+| FP              | Upgrade/update ZLoader **USE WITH CARE** |
 | H               | Clear screen |
 | I p             | Input value from port `p` |
 | L               | Load Intel Hex format code from the terminal. Not executed |
 | LF              | Load a binary from from the Raspberry Pi connected to SIO port 2 |
 | LH              | Load a Intel Hex formatted file from from the Raspberry Pi connected to SIO port 2 |
 | M addr          | Modify memory from address |
-| O port val      | Output `val` to `port`, both values 8 bit hex |
+| O port=val      | Output `val` to `port`, both values 8 bit hex |
 | P [blk=page]    | Display and optionally change application memory page mapping. `blk` is 0-3, `page` is 0-FF (hex) |
 | SM              | Display the current logical drive mappings. Each drive is 4MB and mapped to one of the logical drives A-P |
-| SM drv dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) |
+| SM drv=dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) |
 | SD sadr         | Dump `sect` sector (512 bytes) - see note 1 for description of SDCard addresses
 | SW sadr         | Write a sector (512 bytes) to an SDCard - see note 1 for description of SDCard addresses
 | T               | Toggle between command and debug modes |
@@ -54,5 +56,5 @@ Table 2: Debug commands. In debug the following commands override the commands a
 | B XXXX          | Set a breakpoint at address XXXX |
 | G [addr]        | Run until breakpoint, with optional start address |
 | N [n]           | Execute the next `n` instructions, stepping over subroutines |
-| R RR=val        | Set the value of a register. Standard names apply. Can't currently set alternative register set. |
+| R RR=val        | Set the value of a register. Both 8 and 16 bit registers are supported. Use an apostrophe to set one of the alternate registers. Eg `r b'=44` to store `44h` in the alternate `B` register |
 | S [n]           | Execute the next `n` instructions (default 1), stepping into subroutines |
