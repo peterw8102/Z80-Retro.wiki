@@ -6,24 +6,36 @@ A small amount of space in the first 80h bytes will be used by the loader (I nee
 
 The benefit to applications that want to use hardware via the services can save a significant amount of memory - the implementation resides in the ZIOS reserved pages. This is particularly true of access to SDCards which can be complicated to re-create (but feel free to hack my code in `zlib` to create your own).
 
-**`RST 30h` is reserved for accessing the services.**. Alternatively, if your application wants to make use of the 30h RST address then you can alternatively `CALL $FE00`. 
+**`RST 30h` is reserved for accessing the services.**. Alternatively, if your application wants to make use of the 30h RST address then you can `CALL $FE00`. 
 
-All of the documentation in this Wiki assumes you're using the RST 30h entry point to ZIOS.
+All of the documentation in this Wiki assumes you're using the `RST 30h` entry point to ZIOS.
 
-Services are identified by a command code passed in the `C` register. The authoritative list of services can be found in `zios/api.asm` and applications should include that file for the most recent service list. Current commands:
+Services are identified by a command code passed in the `C` register. The authoritative list of services can be found in `zios/api.asm` and applications should ideally include that file for the most recent service list. Current commands:
 
-0. Return to the ZLoader UI
-1. Select RAM page
-2. Print a character to the current console device
-3. Wait for a character from the current console device
-4. Check for received characters
-5. Map logical disk address (10 bits)
-6. Set disk DMA address
-7. SD Card Read from virtual drive
-8. SD Card Raw Read from absolute sector address
-9. SD Card Write to virtual drive
-10. SD Card Raw Write to absolute sector address
-11. Hardware inventory (SDCard presense, video card, PIO cards etc)
+| ID | Description |
+|---------|------------------------|
+|0| Return to the ZLoader UI|
+|1| Map a memory page into one of the Z80 memory banks|
+|2| Allocate a new 16K memory page to the application|
+|3| Release a previously allocated memory page back to ZIOS|
+|4| Print a character to the current console device|
+|5| Wait for a character from the current console device|
+|6| Check for received characters (non-blocking)|
+|10| Map a logical SDCard `disk` to one of the 16 available logical `drives`|
+|11| Return the current drive mappings|
+|12| Set disk DMA address (where ZIOS should get or send data for I/O requests)|
+|13| Read a sector (512 bytes) from one of the 16 virtual drives|
+|14| Raw Read from absolute sector address on an SDCard (generally should be avoided)|
+|15| Write a 512 bytes sector to one of the 16 virtual drives|
+|16| Raw Write to absolute sector address on an SDCard (generally should be avoided)|
+|17| Read a 128 byte block of data from one of the SDCard 512 byte sectors. ZIOS takes care of caching and de/blocking.|
+|18| Write a 128 byte block to one of the SDCard 512 byte sectors. ZIOS takes care of caching and de/blocking.|
+|19| Purge any unwritten data to SDCards.|
+|20| Purge any unwritten data to SDCards and then clear all cached data (forcing subsequent reads from the device)|
+|21| Return (and optionally clear) SDCard access stats.|
+|22| Translate a virtual SDCard address to an absolute sector on a specific SDCard.|
+|24| Hardware inventory (SDCard presence, video card, PIO cards etc)|
+|25| Logical device inventory. Provides logical names and device IDs for SDCards, consoles and other devices.|
 
 Example: My CPM BIOS makes use of the service API for character I/O and SDCard access.
 
