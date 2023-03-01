@@ -9,8 +9,9 @@
 
 ## Software
 + [ZLib](ZLib)
-+ [ZLoader and ZIOS](ZLoader-and-ZIOS)
++ [ZIOS](ZIOS)
   + [ZIOS Services](Services)
++ [ZLoader and ZIOS](ZLoader-and-ZIOS)
   + [Commands](ZLoader-Commands)
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
