@@ -1,4 +1,4 @@
-ZIOS provides a management framework on which applications can be built.
+ZIOS provides a management framework on which applications *can* be built, although they obviously don't have to use ZIOS services. It's perfectly acceptable to build a completely standalone application that manages the hardware resources itself.
 
 ## Memory Management
 
