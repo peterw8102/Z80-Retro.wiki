@@ -2,9 +2,11 @@ During boot ZLoader copies itself and ZIOS into the first two SRAM pages (20h an
 
 ZIOS optionally provides a set of core hardware services that *can* be used by applications. They don't need to! If you're writing a new application then decide early on whether you want to make use of these core services. If you do then:
 
-A small amount of space in the first 80h bytes will be used by the loader (I need to document exactly which).
+The top 512 bytes of RAM in the fourth application memory page (mapped into FE00-FFF) is reserved. This memory contains amongst other things interrupt service routines and the vector table for IM2. Ideally applications should **not** map any other memory page into bank 3. It is possible, but the application must first copy the top 512 bytes across to the replacement page. Generally applications can map any of the lower 3 pages however note:
 
-The benefit to applications that want to use hardware via the services can save a significant amount of memory - the implementation resides in the ZIOS reserved pages. This is particularly true of access to SDCards which can be complicated to re-create (but feel free to hack my code in `zlib` to create your own).
+ZIOS installs a `JP FE00` handler at the `RST 30h` address to make accessing ZIOS services fairly straightforward. You can overwrite this and instead `CALL FE00` in your code.
+
+Applications that use hardware via the ZIOS services can save a significant amount of memory - the bulk of the implementation resides in the ZIOS reserved pages. This is particularly true of access to SDCards which can be complicated to re-create (but feel free to hack my code in `zlib` to create your own).
 
 **`RST 30h` is reserved for accessing the services.**. Alternatively, if your application wants to make use of the 30h RST address then you can `CALL $FE00`. 
 
