@@ -81,7 +81,15 @@ The SIO contains two serial controllers named port A and port B. Each has a cont
 
 ## Video Card
 
-TBD
+The video card has a single input and single output port. This hardware *was* going to be used to interface with the Omega MSX keyboard however after testing the video card it was determined that the processor really needed to be able to read the VSYNC signal from the hardware in order to deliver smooth video. As such bit 7 of the input port got 'wired' from the VSYNC signal. **This is yet to be reflected in the schamtics and PCB**. As such the port was not then suitable for the keyboard interface, which was moved to the PIO/keyboard card.
+
+### Port E0h (output)
+
+An 8 bit generic, latched output port. Write the value to this port and the output lines will be driven.
+
+### Port E0h (input)
+
+The matching 8 bit input port. Bit 7 of this should be patched to accept the signal for VSync (Pin 17 of U6).
 
 ## Keyboard/PIO Card
 
