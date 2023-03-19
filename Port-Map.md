@@ -1,4 +1,8 @@
-The [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) has the following I/O ports:
+This page includes the hardware port map for:
+
++ the [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80)
++ the [Character based video card](#video-card)
++ the [PIO/keyboard/sound card](#keyboardpio-card)
 
 ## Memory page management
 
