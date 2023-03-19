@@ -76,7 +76,7 @@ The SIO contains two serial controllers named port A and port B. Each has a cont
 |80|SIO port B data register|
 |81|SIO port A data register|
 |82|SIO port B control register|
-|83|SIO port A data register|
+|83|SIO port A control register|
 
 
 
