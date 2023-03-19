@@ -1,6 +1,12 @@
 Welcome to the Z80-Retro wiki!
 
-This repo provides software and information supporting my [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80) and the separate [VGA text video card](https://oshwlab.com/peterw8102/8bit-video-card). The hardware design for both cards is open source as is all the code in this repository.
+This repo provides software and information supporting my Retro Z80 system, which currently consists of three separate cards:
+
++ [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80)
++ [VGA text video card](https://oshwlab.com/peterw8102/8bit-video-card)
++ [PIO, Keyboard and Sound Card](https://oshwlab.com/peterw8102/z80-pio-keyboard-sound)
+
+The hardware design for both cards is open source as is all the code in this repository.
 
 Hardware pages:
 
