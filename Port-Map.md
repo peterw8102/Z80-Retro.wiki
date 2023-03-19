@@ -12,14 +12,14 @@ The hardware supports a logical address space of 4MB comprising 256x16K memory p
 
 |Port|Description|
 |--|-----------------------------------------------------|
-|60|Page to map to the first 16K block of Z80 physical memory (block 0)|
-|61|Page to map to the second 16K block of Z80 physical memory (block 1)|
-|62|Page to map to the third 16K block of Z80 physical memory (block 2)|
-|63|Page to map to the fourth 16K block of Z80 physical memory (block 3)|
+|60h|Page to map to the first 16K block of Z80 physical memory (block 0)|
+|61h|Page to map to the second 16K block of Z80 physical memory (block 1)|
+|62h|Page to map to the third 16K block of Z80 physical memory (block 2)|
+|63h|Page to map to the fourth 16K block of Z80 physical memory (block 3)|
 
 ## General H/W Control Registers
 
-### Port 64/65 (output)
+### Port 64h/65h (output)
 
 |Bit|Description|
 |--|-----------------------------------------------------|
@@ -33,7 +33,7 @@ The hardware supports a logical address space of 4MB comprising 256x16K memory p
 
 **NOTE:** The i2c **clock** is wired to A0. To write out a single bit to the i2c interface first write to bit 1 on port 64h *and then* write the same value to port 65h. This will transition the i2c clock and stroke a single bit.
 
-### Port 64 (input)
+### Port 64h (input)
 
 |Bit|Name|Description|
 |--|-----|------------------------------------------------|
@@ -48,9 +48,9 @@ The hardware supports a logical address space of 4MB comprising 256x16K memory p
 
 **NOTE:** If the SDCard adaptor is NOT present then the CARDx signals will also be high. There's no way to distinguish between adaptor missing or adaptor present and card installed. Generally there should *always* be an adaptor inserted into the SDCard 0 slot.
 
-### Port 68/69 (SPI Output)
+### Port 68h/69h (SPI Output)
 
-Both port 68 and 69 reference the same output port and controls the SPI output. Writing to port 68 sets the data line with the SPI_CLK line **low**. Writing to port 69 sets the data line with the clock **high**. To strobe data out write to port 68 then the same data to port 69. This will set the data and toggle the clock line.
+Both port 68h and 69h reference the same output port and controls the SPI output. Writing to port 68h sets the data line with the SPI_CLK line **low**. Writing to port 69h sets the data line with the clock **high**. To strobe data out write to port 68h then the same data to port 69h. This will set the data and toggle the clock line.
 
 |Bit|Description|
 |--|-----------------------------------------------------|
@@ -62,10 +62,10 @@ For details on programming this device reference the [Z80 Peripheral User Manual
 
 |Port|Description|
 |--|-----------------------------------------------------|
-|40|CTC Channel 0|
-|41|CTC Channel 1|
-|42|CTC Channel 2|
-|43|CTC Channel 3|
+|40h|CTC Channel 0 (and interrupt vector|
+|41h|CTC Channel 1|
+|42h|CTC Channel 2|
+|43h|CTC Channel 3|
 
 ## Z80 SIO - Serial I/O (UART)
 
@@ -73,10 +73,51 @@ The SIO contains two serial controllers named port A and port B. Each has a cont
 
 |Port|Description|
 |--|-----------------------------------------------------|
-|80|SIO port B data register|
-|81|SIO port A data register|
-|82|SIO port B control register|
-|83|SIO port A control register|
+|80h|SIO port B data register|
+|81h|SIO port A data register|
+|82h|SIO port B control register|
+|83h|SIO port A control register|
 
 
+## Video Card
 
+TBD
+
+## Keyboard/PIO Card
+
+The PIO card is still under test and subject to change. This add-on card includes:
+
++ Z80 PIO - which can be used in a 'raw' mode or (port 1) as a dual joystick interface
++ A keyboard interface designed to connect to the [Omega MSX design's keyboard](https://github.com/skiselev/omega/blob/master/Keyboard.md)
++ A SN76489 sound chip with output to drive headphones or a small 8 ohm speaker
+
+|Port|Description|
+|--|-----------------------------------------------------|
+|C0h|PIO port A data register|
+|C1h|PIO port B data register|
+|C2h|PIO port A control register|
+|C3h|PIO port B control register|
+
+The keyboard is accessed through port C4 which operates as both a latched output and an 8 bit 'column' input.
+
+### Port C4h (output)
+
+|Bit|Description|
+|--|-----------------------------------------------------|
+|3-0|Row number. The keyboard is a matrix. Select a `row` then read the `column` to get switch states (2)|
+|4|Keyboard 'CAPS' LED|
+|5|Keyboard 'Fn1' LED|
+|6|PIO card LED control|
+|7|Input select control (1)|
+
+**Notes**
+
+1. The input select control changes the data that appears on the `COL0` input line. If this bit is set to zero then the `COL0` input reflects the `Column 0` value from the MSX keyboard. If it is set to one then ARDY line from the SN76489 sound chip. Polling this bit allows the processor to determine when the sound chip is ready to receive more data (the sounds chip is very slow).
+
+2. The Omega MSX keyboard is a fairly simple matrix. There are 9 *rows*, each row contains 8 switches. The processor can read the state of all switches in one row by writing a row number (0-9) to bits 0-3 of port 64h (which is latched) *and then* reading the value of the 8 switches by reading from port 64h. Please bear in mind note 1 above for the column 0 status. To see the layout of the keys on the keyboard, [refer to the Omega MSX keyboard schematic](https://github.com/skiselev/omega/blob/master/Keyboard/KiCad/Omega-Keyboard-Schematic-1.1.pdf)
+
+### Port C5h (output)
+
+Write data to the SN76489 sound chip. Writes to the sound chip are very slow. Before writing to the sound chip, first read the ARDY value from port C4h (see note 1 above for port C4h about readying ARDY rather than keyboard status).
+
+To understand how to programme the sound card [reference the SN76489 data sheet](https://ftp.whtech.com/datasheets%20and%20manuals/Datasheets%20-%20TI/SN76489.pdf).
