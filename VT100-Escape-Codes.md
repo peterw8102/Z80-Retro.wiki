@@ -20,6 +20,6 @@ in the following sequences, representations displayed as `n` represents potentia
 | CSI K | Erase from start of current line to cursor position, including current position |
 | CSI 1 K | Erase from current cursor position to end of line, including current position |
 | CSI 2 K | Erase entire line (don't change cursor position |
-| <div style="min-width:400px">CSI&nbsp;`ln`;`col`H<div> | Move current cursor position to the line and column address specified. |
-| <div style="white-space:nowrap">CSI&nbsp;`t`;`b`r</div> | Define the scrollable regions to be between of the `t` (top) and `b` (bottom) lines inclusive of both values. The minimum scrollable region is two lines so `b` must be at least one greater that `t`. |
+| CSI&nbsp;`ln`;`col`&nbsp;H<div> | Move current cursor position to the line and column address specified. |
+| CSI&nbsp;`t`;`b`&nbsp;r</div> | Define the scrollable regions to be between of the `t` (top) and `b` (bottom) lines inclusive of both values. The minimum scrollable region is two lines so `b` must be at least one greater that `t`. |
 |                                  |
