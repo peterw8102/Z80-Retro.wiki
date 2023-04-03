@@ -13,5 +13,5 @@ A set of library routines to drive the various hardware elements of the board. T
 + **libsdc.asm** - SDCard initialisation and block read/write functions. Limited right now to cards less than 2GB and only supports the first SDCard 'slot'.
 + **libmisc.asm** - Small miscellaneous hardware routines which didn't fit anywhere else. For example reading the hardware configuration switches.
 + **libkbd** - Scanning routines for the Omega keyboard attached to the PIO card. Emulates VT100 escape codes where required.
-+ **libvdu** - Emulates a [subset of VT100 control codes](VT100_Escape_Codes) using the VGA text video card.
++ **libvdu** - Emulates a [subset of VT100 control codes](VT100-Escape-Codes) using the VGA text video card.
 + **libutils** - Utility routines used within ZLib that aren't directly related to specific hardware. For example there's a string compare routine and binary to decimal conversion routines.
