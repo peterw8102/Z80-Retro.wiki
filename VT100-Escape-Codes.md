@@ -25,6 +25,8 @@ In the following sequences, representations displayed as `n` represents potentia
 | CSI 1 K | Erase from current cursor position to end of line, including current position |
 | CSI 2 K | Erase entire line (don't change cursor position |
 | CSI&nbsp;`ln`;`col`&nbsp;H<div> | Move current cursor position to the line and column address specified. |
+| CSI `n` S | Scroll whole screen up `n` lines (default 1). Ignores scroll region. |
+| CSI `n` T | Scroll whole screen down `n` lines (default 1). Ignores scroll region. |
 | CSI&nbsp;`top`;`bot`&nbsp;r</div> | Define the scrollable regions to be between of the `top` and `bot` lines inclusive of both values. The minimum scrollable region is two lines so `b` must be at least one greater that `t`. |
 |                                  |
 
