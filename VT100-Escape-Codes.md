@@ -31,7 +31,7 @@ In the following sequences, representations displayed as `n` represents potentia
 | CSI `n` T | Scroll whole screen down `n` lines (default 1). Ignores scroll region. |
 | CSI&nbsp;`top`;`bot`&nbsp;r</div> | Define the scrollable regions to be between of the `top` and `bot` lines inclusive of both values. The minimum scrollable region is two lines so `b` must be at least one greater that `t`. |
 | CSI&nbsp;4&nbsp; h | Selects insert mode. New display characters move old display characters to the right. Characters moved past the right margin are lost. |
-| CSI&nbsp;4&nbsp; l | Selects replacement mode. New display characters replace old display characters at the cursor position. The old character is erased. |
+| CSI&nbsp;4&nbsp; l | Selects replacement mode. New display characters replace old display characters at the cursor position. The old character is erased. (lowercase 'L') |
 | CSI&nbsp;?&nbsp;25 h | Show the cursor |
 | CSI&nbsp;?&nbsp;25 h | Hide the cursor |
 
