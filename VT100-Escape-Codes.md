@@ -6,7 +6,11 @@ in the following sequences, representations displayed as `n` represents potentia
 
 |Sequence|Description|
 |--|-----------------------------------------------------|
-| <div style="min-width:400px">ESC 7</div> | Save current cursor position |
+| TAB&nbsp;(0x09) | Move the cursor to the next tab position within the page. By default tabs are every 8th character. (1) |
+| LF&nbsp;(0x0A) | Line Feed (CTRL-J) - move cursor down one line leaving column unchanged, scroll if required and within the scroll region.|
+| FF&nbsp;(0x0C) | Form Feed. Clear screen and return cursor to home position. |
+| CR&nbsp;(0x0D) | Carriage return (CTRL-M) - move cursor to the start of the current line |
+| ESC 7 | Save current cursor position |
 | ESC 8 | Restore cursor to saved position (default to Home if not save) |
 | ESC M | Move the cursor up one line. If, prior to the move, the cursor is at the top of the scroll region then scroll the region down one line |
 | ESC D | Move the cursor down one line. If, prior to the move, the cursor is at the bottom of the scroll region then scroll the region up one line |
