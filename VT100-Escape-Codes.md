@@ -1,5 +1,7 @@
 VT100/ANSI escape codes interpreted by the `libvdu.asm` library are summarised on this page. Note that I've not been able to find a concise definition of the behaviour of some of these commands and so the implementation may differ from other emulations. In particular I can find no clear definition of how the scrollable region interacts with other command, for example whether clearing the screen clears the region.
 
+The best reference I've found was [this Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code).
+
 In the following sequences, representations displayed as `n` represents potentially multi-character decimal values.
 
 **Note** in the following table CSI represents the 0x9b 8 bit control character. The emulation will accept both CSI and the 7 bit, two character equivalent of `ESC [`.
@@ -28,7 +30,8 @@ In the following sequences, representations displayed as `n` represents potentia
 | CSI `n` S | Scroll whole screen up `n` lines (default 1). Ignores scroll region. |
 | CSI `n` T | Scroll whole screen down `n` lines (default 1). Ignores scroll region. |
 | CSI&nbsp;`top`;`bot`&nbsp;r</div> | Define the scrollable regions to be between of the `top` and `bot` lines inclusive of both values. The minimum scrollable region is two lines so `b` must be at least one greater that `t`. |
-|                                  |
+| CSI&nbsp;?&nbsp;25 h | Show the cursor |
+| CSI&nbsp;?&nbsp;25 h | Hide the cursor |
 
 ## Notes
 
