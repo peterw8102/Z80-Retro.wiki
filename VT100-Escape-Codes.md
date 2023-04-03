@@ -1,6 +1,6 @@
 VT100/ANSI escape codes interpreted by the `libvdu.asm` library are summarised on this page. Note that I've not been able to find a concise definition of the behaviour of some of these commands and so the implementation may differ from other emulations. In particular I can find no clear definition of how the scrollable region interacts with other command, for example whether clearing the screen clears the region.
 
-The best reference I've found was [this Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code).
+The best references I've found are [this Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code) and [the VT220 manual](https://vt100.net/docs/vt220-rm/chapter4.html).
 
 In the following sequences, representations displayed as `n` represents potentially multi-character decimal values.
 
