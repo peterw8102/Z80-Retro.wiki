@@ -12,4 +12,4 @@ There's a lot of details on the hardware on that link, this repo primarily deals
 + i2c interface (used for the clock and available on headers to connect external devices)
 + A 60 pin expansion connector with exports the 22bit extended address bus (4MB address space)
 
-A [separate VGA video interface card](https://oshwlab.com/peterw8102/8bit-video-card) is also available.
+[Separate VGA video interface card](https://oshwlab.com/peterw8102/8bit-video-card) an [PIO, Keyboard and Sound Card](https://oshwlab.com/peterw8102/z80-pio-keyboard-sound) boards are also available.
