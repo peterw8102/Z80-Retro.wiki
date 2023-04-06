@@ -1,6 +1,6 @@
 VT100/ANSI escape codes interpreted by the `libvdu.asm` library are summarised on this page. Note that I've not been able to find a concise definition of the behaviour of some of these commands and so the implementation may differ from other emulations. In particular I can find no clear definition of how the scrollable region interacts with other command, for example whether clearing the screen clears the region.
 
-The best references I've found are [this Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code) and [the VT220 manual](https://vt100.net/docs/vt220-rm/chapter4.html).
+The best reference for these escape sequences would (probably) be [ECMA-48, 1991](https://www.ecma-international.org/wp-content/uploads/ECMA-48_5th_edition_june_1991.pdf). In practice that's a weighty tome so the best *usable* references I've found are [this Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code) and [the VT220 manual](https://vt100.net/docs/vt220-rm/chapter4.html). At some point I hope to go through ECMA-48 and make sure what I'm doing is correct.
 
 In the following sequences, representations displayed as `n` represents potentially multi-character decimal values.
 
@@ -26,6 +26,8 @@ In the following sequences, representations displayed as `n` represents potentia
 | CSI K | Erase from start of current line to cursor position, including current position |
 | CSI 1 K | Erase from current cursor position to end of line, including current position |
 | CSI 2 K | Erase entire line (don't change cursor position |
+| CSI `n` L | Inserts `n` lines at the cursor. If fewer than `n` lines remain from the current line to the end of the scrolling region, the number of lines inserted is the lesser number. Lines within the scrolling region at and below the cursor move down. Lines moved past the bottom margin are lost. The cursor is reset to the first column. This sequence is ignored when the cursor is outside the scrolling region. |
+| CSI `n` M | Deletes `n` lines starting at the line with the cursor. If fewer than `n` lines remain from the current line to the end of the scrolling region, the number of lines deleted is the lesser number. As lines are deleted, lines within the scrolling region and below the cursor move up, and blank lines are added at the bottom of the scrolling region. The cursor is reset to the first column. This sequence is ignored when the cursor is outside the scrolling region. |
 | CSI&nbsp;`ln`;`col`&nbsp;H<div> | Move current cursor position to the line and column address specified. |
 | CSI `n` S | Scroll whole screen up `n` lines (default 1). Ignores scroll region. |
 | CSI `n` T | Scroll whole screen down `n` lines (default 1). Ignores scroll region. |
