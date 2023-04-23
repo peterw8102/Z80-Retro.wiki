@@ -21,9 +21,9 @@ The release build is identical to the development build however it expects to in
 % ./mk.sh
 ```
 
-Once initialisation is complete the development build is operationally identical to the release version. The development version of ZLoader expects to have been loaded into the standard application memory pages (22h through 25h). On initialisation it will overwrite the previous RAM version of ZLoader in RAM pages 20h and 21h and then continue execution from there. Note only pages 22h and 25h are copied!
+Once initialisation is complete the development build is operationally identical to the release version. The development version of ZLoader expects to have been loaded into the standard application memory pages (22h and 23h). On initialisation it will overwrite the previous RAM version of ZLoader in RAM pages 20h and 21h and then continue execution from there. Note only pages 22h and 25h are copied!
 
-There are some situations when working on the ZLoader that it's not useful for the image to be copied over the original running image. The most obvious is that on a crash/reset sequence the flash version will overwrite the development version so memory can't be interrogate. In this situation build ZLoader with the DEBUG=y flag. This will leave the system running in pages 22h-25h forcing any application into subsequence RAM pages.
+There are some situations when working on the ZLoader that it's not useful for the image to be copied over the original running image. The most obvious is that on a crash/reset sequence the flash version will overwrite the development version so memory can't be interrogate. In this situation build ZLoader with the DEBUG=y flag. This will leave the system running in pages 22h-23h forcing any application into subsequence RAM pages.
 
 ```
 % cd zloader
