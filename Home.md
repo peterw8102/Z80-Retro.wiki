@@ -1,6 +1,6 @@
 Welcome to the Z80-Retro wiki!
 
-![CPU, Video and PIO/Keyboard cards](https://raw.githubusercontent.com/wiki/peterw8102/Z80-Retro/images/Three-boards-showing-SDCards.jpg)
+![CPU, Video and PIO/Keyboard cards](https://raw.githubusercontent.com/wiki/peterw8102/Z80-Retro/images/CPU-VDU-and-PIO-system.jpg)
 
 This repo provides software and information supporting my Retro Z80 system, which currently consists of three separate cards:
 
