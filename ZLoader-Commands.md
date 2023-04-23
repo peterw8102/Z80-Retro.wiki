@@ -4,8 +4,8 @@ Summary of each of the (current) commands available in ZLoader 1.18.4
 
 Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows replacement/additional commands available in the debugger mode. To switch between the two modes use the `T` command.
 
-| Command         | Description     |
-|-----------------|-----------------|
+| Command         | Description     | Notes |
+|-----------------|-----------------|-------|
 | BO              | Boot from Raspberry Pi. Loads the default image configured on the Pi. Download is via the block protocol. This is the fastest way to develop new code. |
 | BO-             | As BO but don't execute the code |
 | BOS?            | List executable images registered on the SDCard (Note 4) |
@@ -21,6 +21,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | F add len val   | Fill `len` bytes from address `add` with value `val` |
 | FI              | Display the ID of the onboard 512KB flash device |
 | FP              | Upgrade/update ZLoader **USE WITH CARE** |
+| FPC             | Replace the flash character set (for video card) with the character set loaded from 0x8000 in application space.|
 | H               | Clear screen |
 | I p             | Input value from port `p` |
 | L               | Load Intel Hex format code from the terminal. Not executed |
@@ -30,11 +31,11 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | O port=val      | Output `val` to `port`, both values 8 bit hex |
 | P [blk=page]    | Display and optionally change application memory page mapping. `blk` is 0-3, `page` is 0-FF (hex) |
 | SM              | Display the current logical drive mappings. Each drive is 4MB and mapped to one of the logical drives A-P |
-| SM drv=dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) |
-| SD sadr         | Dump `sect` sector (512 bytes) - see note 1 for description of SDCard addresses
-| SW sadr         | Write a sector (512 bytes) to an SDCard - see note 1 for description of SDCard addresses
+| SM drv=dsk      | Map logical `drv` to `dsk`. `drv` is a letter from A-P, `dsk` is the drive number (4MB drives starting from 0) | 2 |
+| SD sadr         | Dump `sect` sector (512 bytes) - see note 1 for description of SDCard addresses | 1 |
+| SW sadr         | Write a sector (512 bytes) to an SDCard - see note 1 for description of SDCard addresses | 1 |
 | T               | Toggle between command and debug modes |
-| WI sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. |
+| WI sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. | 1 |
 | WB id DELETE    | Delete the identified bootable image record |
 | WB id {desc}    | Add an entry to the bootable image menu. See detailed description to understand {desc} and bootable images |
 
@@ -43,7 +44,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 + Sector address: 32 bit hex number n the SDCard, eg `1F` addresses the 512 bytes from 3E00 to 3FFF.
 + Relative address: `sector:drive` where _sector_ is the sector offset from the start of the mapped drive and `drive` is the mapped drive letter A-P
 
-**Note 2**: ZLoader supports logical drives named A thru P. Each of these logical letters can be mapped to any 4MB 'page' on the SDCard. By default letter A addresses the second 4MB on the card, leter B the third 4MB etc.
+**Note 2**: ZLoader supports logical drives named A thru P. Each of these logical letters can be mapped to any 4MB 'page' on the SDCard. By default letter A addresses the second 4MB on the card, leter B the third 4MB etc and mapping can be changed via the `SM` command.
 
 **Note 3:** The first 4MB of space of the SDCard is reserved for use by ZLoader to store configuration data and things like boot tables.
 
