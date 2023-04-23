@@ -8,7 +8,7 @@ The main software for this build is structured into three components:
 
 A set of low-level hardware interface modules that are used by ZIOS and ZLoader but that are generic in that they can be used in other standalone software applications. The library covers things like block transfers to and from SDCards, reading/writing to i2c and SPI devices, accessing the serial ports etc.
 
-## [ZIOS](ZIOS]
+## [ZIOS](ZIOS)
 
 A basic I/O system and hardware management framework on which other applications can be built. ZIOS manages memory and resources for applications. ZIOS supports two types of application:
 
