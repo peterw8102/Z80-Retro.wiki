@@ -68,10 +68,12 @@ For details on programming this device reference the [Z80 Peripheral User Manual
 
 |Port|Description|
 |--|-----------------------------------------------------|
-|40h|CTC Channel 0 (and interrupt vector|
+|40h|CTC Channel 0 (and interrupt vector)|
 |41h|CTC Channel 1|
 |42h|CTC Channel 2|
 |43h|CTC Channel 3|
+
+CTC channel 0 can be used to generate a variable baud rate for the two channels of the SIO. [P6 selects clock input for channel 0 and P3 for channel 1](Hardware-Jumpers).
 
 ## Z80 SIO - Serial I/O (UART)
 
