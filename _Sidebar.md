@@ -13,6 +13,7 @@
 + [ZIOS](ZIOS)
   + [ZIOS Services](Services)
 + [ZLoader and ZIOS](ZLoader-and-ZIOS)
+  + [Building](Building ZLoader)
   + [Commands](ZLoader-Commands)
   + [Boot process](ZLoader-Boot-Process)
   + [Memory management](Memory-Management)
