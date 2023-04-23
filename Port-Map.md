@@ -27,7 +27,7 @@ The hardware supports a logical address space of 4MB comprising 256x16K memory p
 
 |Bit|Description|
 |--|-----------------------------------------------------|
-|0|controls whether page mapping is enabled. It is **not** after a reset. Writing 1 to this port enables block mapping into memory pages|
+|0|controls whether page mapping is enabled. It is **not** after a reset. Writing 1 to this port enables block mapping into memory pages. **Be careful not to reset this bit when changing other bits in this register (2)**|
 |1|i2c data output|
 |2|SDCard 1 select (SPI_S1) and LED1 (SDCard 1)|
 |3|SDCard 2 select (SPI_S2) and LED2 (SDCard 2) |
@@ -35,7 +35,9 @@ The hardware supports a logical address space of 4MB comprising 256x16K memory p
 |5|SPI_S4/LED4 - uncommitted SPI device select|
 |6|SPI_S5/LED5 - uncommitted SPI device select|
 
-**NOTE:** The i2c **clock** is wired to A0. To write out a single bit to the i2c interface first write to bit 1 on port 64h *and then* write the same value to port 65h. This will transition the i2c clock and stroke a single bit.
+**NOTE 1:** The i2c **clock** is wired to A0. To write out a single bit to the i2c interface first write to bit 1 on port 64h *and then* write the same value to port 65h. This will transition the i2c clock and stroke a single bit.
+
+**NOTE 2:** If using paged memory then be very careful NOT to inadvertently write '0' to this bit when programming i2C or SPI controls. Doing so will disable the page registers and map flash back into the CPU memory.
 
 ### Port 64h (input)
 
