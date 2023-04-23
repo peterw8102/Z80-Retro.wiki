@@ -8,8 +8,8 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 |-----------------|-----------------|-------|
 | BO              | Boot from Raspberry Pi. Loads the default image configured on the Pi. Download is via the block protocol. This is the fastest way to develop new code. |
 | BO-             | As BO but don't execute the code |
-| BOS?            | List executable images registered on the SDCard (Note 4) |
-| BOS [n]         | Boot one of the SDCard images (default to the first image) |
+| BOS?            | List executable images registered on the SDCard | 3 |
+| BOS [n]         | Boot one of the SDCard images (default to the first image) | 4 |
 | BOS- [n]        | As BOS but don't execute the loaded code |
 | C               | Show configuration parameters stored in the RTC NVRAM |
 | C n=i           | Set config parameter n to value i, which can be 0/1/YES/NO |
@@ -20,8 +20,8 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | D               | Dump the next memory block in the same mode as the last D command (DI/DM)
 | F add len val   | Fill `len` bytes from address `add` with value `val` |
 | FI              | Display the ID of the onboard 512KB flash device |
-| FP              | Upgrade/update ZLoader **USE WITH CARE** |
-| FPC             | Replace the flash character set (for video card) with the character set loaded from 0x8000 in application space.|
+| FP              | Upgrade/update ZLoader **USE WITH CARE** | 5 |
+| FPC             | Replace the flash character set (for video card) with the character set loaded from 0x8000 in application space.| 6 |
 | H               | Clear screen |
 | I p             | Input value from port `p` |
 | L               | Load Intel Hex format code from the terminal. Not executed |
@@ -36,8 +36,8 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | SW sadr         | Write a sector (512 bytes) to an SDCard - see note 1 for description of SDCard addresses | 1 |
 | T               | Toggle between command and debug modes |
 | WI sadr strt end | Write data from application space to SDCard. The `sadr` is the location on the disk to which data is to be written. It's either an absolute address (32 bit hex number) or a relative address to a specific drive (eg 100:A). In both cases the address is a 512byte sector address. | 1 |
-| WB id DELETE    | Delete the identified bootable image record |
-| WB id {desc}    | Add an entry to the bootable image menu. See detailed description to understand {desc} and bootable images |
+| WB id DELETE    | Delete the identified bootable image record | 4 |
+| WB id {desc}    | Add an entry to the bootable image menu. See detailed description to understand {desc} and bootable images | 4 |
 
 **Note 1**: `sadr` is _either_ an absolute sector address or a sector offset from a logical drive:
 
@@ -46,10 +46,11 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 
 **Note 2**: ZLoader supports logical drives named A thru P. Each of these logical letters can be mapped to any 4MB 'page' on the SDCard. By default letter A addresses the second 4MB on the card, leter B the third 4MB etc and mapping can be changed via the `SM` command.
 
-**Note 3:** The first 4MB of space of the SDCard is reserved for use by ZLoader to store configuration data and things like boot tables.
+**Note 3:** The first 4MB of space of the SDCard is generally reserved for use by ZLoader to store configuration data and things like boot tables. In practice only the first 369 bytes are used to store a boot table. For operating systems that want to take full control of the system environment (eg Fusix) SDCard space after the first 370 bytes may be used, however note that SDCard sector sizes are 512 bytes so care must be taken not to overwrite the ZLoader boot table.
 
-**Note 4** ZLoader reserves the first 4MB of SDCard storage or its own use. The first 512 bytes is used for a 'boot table'. This allows executable images such as CP/M to be installed on the SDCard and loaded/run into memory.
+**Note 4:** ZLoader maintains a bootable image table in the first 368 bytes of SDCard 0. the `BOS?` command lists available images (referenced by ID) while the `WI` command allows additional entries to be added to this table.
 
+**Note 5:** ZLoader is capable of 'updating' itself in Flash. **please make sure any attempts to update ZLoader is from a valid, production image**. To update ZLoader obtain a valid image 
 Table 2: Debug commands. In debug the following commands override the commands above:
 
 | Command         | Description     |
