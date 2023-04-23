@@ -75,6 +75,8 @@ For details on programming this device reference the [Z80 Peripheral User Manual
 
 CTC channel 0 can be used to generate a variable baud rate for the two channels of the SIO. [P6 selects clock input for channel 0 and P3 for channel 1](Hardware-Jumpers).
 
+CTC channel 3 is used by ZLoader to run time orientated tasks. At the time of writing the timer is used to periodically scan the Omega MSX keyboard if installed and to 'blink' the cursor on the text VDU card.
+
 ## Z80 SIO - Serial I/O (UART)
 
 The SIO contains two serial controllers named port A and port B. Each has a control and a data register. [See the SIO data sheet for details](https://www.mouser.co.uk/datasheet/2/450/ps0183-36189.pdf) or the [Z80 Peripheral User Manual](http://www.z80.info/zip/um0081.pdf) for programming details.
