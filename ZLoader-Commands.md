@@ -50,7 +50,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 
 **Note 4:** ZLoader maintains a bootable image table in the first 368 bytes of SDCard 0. the `BOS?` command lists available images (referenced by ID) while the `WI` command allows additional entries to be added to this table.
 
-**Note 5:** ZLoader is capable of 'updating' itself in Flash. **please make sure any attempts to update ZLoader is from a valid, production image**. To update ZLoader [obtain a valid RELEASE image](Building-ZLoader) and load it into ZLoader's application memory. You can either do this through the `L` command to load an Intel hex file or via the `bo-` command to load but not run the image from a Raspberry Pi attached to SIO port B.
+**Note 5:** ZLoader is capable of 'updating' itself in Flash. **please make sure any attempts to update ZLoader is from a valid, production image**. To update ZLoader [obtain a valid RELEASE image](Building-ZLoader) and load it into ZLoader's application memory. You can either do this through the `L` command to load an Intel hex file or via the `bo-` command to load but not run the image from a Raspberry Pi attached to SIO port B. Once loaded issue the FP command. This will check that the image *looks like a release build of ZLoader* and if it is, and you confirm the command, will write it to Flash overwriting the image already there.
  
 Table 2: Debug commands. In debug the following commands override the commands above:
 
