@@ -5,7 +5,7 @@ ZLoader checks these three bits on start up.
 Bits 0 and 1 are used to choose the boot mode. Bit 2 determines whether the default input console will use the serial port (SIO/A) or the VDU/Keyboard combination:
 
 | Bit 1-0 | Boot mode
-|---------|--------------|
+| :-----: |--------------|
 | 00      | Boot into ZLoader command line |
 | 01      | Boot default image from Raspberry Pi via the serial block protocol. |
 | 10      | Boot OS image 1 from the SDCard inventory (use to boot, for example, directly into CP/M |
