@@ -1,11 +1,11 @@
-ZLoader is burnt into the first 16K of the 512K flash device and runs on reset.
+ZLoader is burnt into the first two pages (32K) of the 512K flash device and runs on reset.
 
 The startup sequence is as follows:
 
 1. Run from SRAM
-  + Copy self into the bottom 16K of SRAM
+  + Copy self into the first two pages of SRAM (32K)
   + Enable paged memory
-  + Map the first SRAM block (block 20h) into page 0 (lower 16K of Z80 space).
+  + Map the first SRAM block (page 20h) into bank 0 (lower 16K of Z80 space) and page 21h into bank 3 (top 16K).
 2. Check boot options and either:
   + Run the ZLoader command line
   + Load and run the 'default' application from the Raspberry Pi attached to SIO port B
