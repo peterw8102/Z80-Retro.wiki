@@ -69,5 +69,6 @@ Noting these here as bookmarks for me to take a later look at.
 + [XCCP replacement command processor](https://techtinkering.com/articles/xccp-a-shell-extension-for-cpm/)
 + [EPEX Environment Extension](https://techtinkering.com/articles/epex-an-environment-extension-for-cpm/) - alternative to XCCP that provides batch processing, aliases, psuedo directories and search paths.
 + [CP/Mish](https://github.com/davidgiven/cpmish) - replaces CPP and BDOS. Originally envisioned as an open source equivalent to CP/M before the status of CP/M was clear.
++ [Microshell 2](http://www.z80.eu/microshell.html) - a unix-like CCP replacement that allows file redirection and has a fairly clunky command line editor.
 
 
