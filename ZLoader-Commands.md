@@ -24,6 +24,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | FPC             | Replace the flash character set (for video card) with the character set loaded from 0x8000 in application space.| 6 |
 | H               | Clear screen |
 | I p             | Input value from port `p` |
+| KBD *map*       | Map can be either 'vt100' or 'wordstar'. Affects the key codes returned by the Omega keyboard scan code. Note: case senstive! |
 | L               | Load Intel Hex format code from the terminal. Not executed |
 | LF              | Load a binary from from the Raspberry Pi connected to SIO port 2 |
 | LH              | Load a Intel Hex formatted file from from the Raspberry Pi connected to SIO port 2 |
