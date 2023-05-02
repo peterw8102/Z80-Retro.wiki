@@ -13,7 +13,7 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | BOS- [n]        | As BOS but don't execute the loaded code |
 | C               | Show configuration parameters stored in the RTC NVRAM |
 | C n=i           | Set config parameter n to value i, which can be 0/1/YES/NO |
-| CONS [0|1]      | Switch to either SIO port A [0] or the Video Card/Omega [1] as console |
+| CONS [0\|1]      | Switch to either SIO port A [0] or the Video Card/Omega [1] as console |
 | DI [addr]       | Disassemble from `addr` or next block if ommitted |
 | DM [addr]       | Display memory block |
 | DN              | Display the NVRAM in the RTC chip |
