@@ -1,4 +1,4 @@
-The Z80 CPU card contains a number of jumpers to change the basic way the hardware is configured. A number of these have allowed for some historical development and aren't strictly necessary any longer and should be left in the default positions. This page gives a brief description of each of the jumpers and the correct settings. The picture shows the configuration in the authors configuration.
+The Z80 CPU card contains a number of jumpers to change the basic way the hardware is configured. A number of these have allowed for some historical development and aren't strictly necessary any longer and should be left in the default positions. This page gives a brief description of each of the jumpers and the correct settings. The picture shows the configuration in the authors configuration using an SIO/0.
 
 ![IMG_20230502_124000917](https://github.com/peterw8102/Z80-Retro/assets/19384677/c1a20c77-e45a-494d-980c-9e2c50c3a852)
 
