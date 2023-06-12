@@ -2,7 +2,7 @@ Welcome to the Z80-Retro wiki!
 
 ![CPU, Video and PIO/Keyboard cards](https://raw.githubusercontent.com/wiki/peterw8102/Z80-Retro/images/CPU-VDU-and-PIO-system.jpg)
 
-This repo provides software and information supporting my Retro Z80 system, which currently consists of three separate cards:
+This repo provides software and information supporting my Retro Z80 system, which currently consists of three separate cards (with links to OSJWLab schematics):
 
 + [Z80 retro computer board](https://oshwlab.com/peterw8102/simple-z80)
 + [VGA text video card](https://oshwlab.com/peterw8102/8bit-video-card)
