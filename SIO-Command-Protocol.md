@@ -6,7 +6,7 @@ My Z80 implementation of the core protocol is [part of ZLib (libcmd.asm)](https:
 
 The protocol is not particularly sophisticated and the two sides can very occassionally get out of sync and need reset of the Z80. This happens infrequently enough that I've not looked into improving it.
 
-The SIO is configured to operate at 460,800bps (assuming a 14.74MHz crystal) so data transfer is very fast.
+Assuming the standard 14.74MHz system clock the SIO is configured to operate at 460,800bps (57KB/sec) so data transfer is very fast.
 
 The Z80 side library blocks and polls for data from the Pi rather than use interrupts. In this mode I've not had to add any hardware flow control.
 
