@@ -4,6 +4,7 @@ There's a lot of details on the various boards on that link, this repo primarily
 
 ## [Main CPU board](https://oshwlab.com/peterw8102/simple-z80)
 
++ Z80 clocked at 14.74MHz
 + 512K SRAM + 512K Flash memory in 16K pages and 4M address range
 + SIO/0 dual UART (can use SIO/2)
 + Z80 CTC
