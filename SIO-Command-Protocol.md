@@ -374,7 +374,7 @@ The response to this request will return either an error if the address is inval
 
 ## Set Write Sector (0x82)
 
-This request sends the address on the virtual disk to which the next write request (CMD: 0x82) should be written.
+This request sends the address on the virtual disk to which the next write request (CMD: 0x83) should be written.
 
 <table>
 <thead>
