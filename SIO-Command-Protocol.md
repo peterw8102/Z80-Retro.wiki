@@ -114,7 +114,7 @@ The following commands are currently defined.
 <tr>
 <td>0x81</td>
 <td>Read&nbsp;Sector</td>
-<td rowspan="3">Together these commands provide all the functionality required to implement a block device on the attached device. This has been used to implement a drive suitable for installing and running CP/M. Implementing a block device suitable for 
+<td rowspan="3">Together these commands provide all the functionality required to implement a block storage device. This has been used to implement a drive suitable for installing and running CP/M. Implementing a block device suitable for 
 running CP/M on the Z80 was the initial target of this protocol.</td>
 </tr>
 
