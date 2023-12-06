@@ -230,7 +230,7 @@ Having opened a file the Z80 will read data a block at a time until the file is 
 </tbody>
 </table>
 
-The response to this request contains the next block from the currently open file or an error if there is no open file.
+The response to this request contains the next block from the currently open file. If there is **no open file** then a header only is returned with an error code (no payload). If there is a payload then the the response code is 0 to indicate there are more blocks to read after this one, or non-zero to indicate this is the last block.
 
 <table>
 <thead>
