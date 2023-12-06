@@ -18,9 +18,9 @@ Each transfer from the Z80 to the slave starts with a five byte header. The firs
 
 The next byte is the command code - what the Z80 wants to do.
 
-The final two bytes are the number of bytes in the payload (i.e. excluding the four bytes in the header). The payload length can be zero.
+The final two bytes are the number of bytes in the body part of the payload (i.e. excluding the five bytes in the header and the checksum at the end). The body length can be zero.
 
-If the payload length in the header is non-zero then the header is followed by the number of bytes specified in the header. Finally a checksum byte is sent after the payload (if there is no payload then there is no checksum byte - the checksum only applies to the content of the body).
+If the body length in the header is non-zero then the header is followed by the number of bytes specified in the header. Finally a checksum byte is sent after the payload (if there is no payload then there is no checksum byte - the checksum only applies to the content of the body).
 
 The checksum is very simply the sum of all the bytes in the payload, modulo 256.
 
