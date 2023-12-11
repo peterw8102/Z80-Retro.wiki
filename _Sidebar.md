@@ -7,6 +7,9 @@
 + [Memory Management](Memory-Map)
 + [Development Hardware](Development-Hardware)
 
+## Emulator (new)
++ [Overview](Emulator-Overview)
+
 ## Software
 + [Overview](Software-Overview)
 + [ZLib](ZLib)
