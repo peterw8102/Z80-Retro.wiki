@@ -49,7 +49,7 @@ This can be achieved via Zloader as follows:
 > F 0 0 0
 > L
 paste Intel Hex format version of CP/M here
-> WI 0:A DB00 FE00
+> WI 0:A DD00 FE00
 ```
 The `F` command clears all application memory to zero. `L` allows you to transfer an Intel hex format file into application memory. Finally `WI` writes data to one of the virtual disks on one of the SDCards. In this case `DB00` and `FE00` are the range of application space memory to write. `0:A` is where to write it (start of the virtual disk  mounted on A). **NOTE:** the range may be different for your version of CP/M.
 
@@ -72,15 +72,15 @@ The values in (braces) are the values correct at time of writing but may change 
 Once you have all this information you can add an entry to the boot menu with:
 
 ```
-WB 3 0:A DB00 2300 F10C 01 CP/M
+WB 3 0:A DD00 2300 F30C 01 CP/M
 ```
 
 Parameters here are:
 + `3`: the unique ID for this image, as selected above. There will be an error if there's already an image with this ID.
 + `0:A`: Where to load the image from the SDCard. Should match where you placed CP/M in the last section.
-+ `DB00`: Where to place loaded data in application memory
-+ `2300`: The number of bytes to load into memory
-+ `F10C`: The execution address (where to run the code)
++ `DD00`: Where to place loaded data in application memory
++ `2100`: The number of bytes to load into memory
++ `F30C`: The execution address (where to run the code)
 + `01`: Flag byte (see below)
 + `CP/M`: The name of this application. Maximum 8 characters
 
