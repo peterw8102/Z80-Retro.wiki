@@ -2,6 +2,10 @@ The CP/M system comprises a custom CP/M BIOS and the BDOS (Basic Disk Operating 
 
 The [Open Source status of CP/M has fairly recently been clarified](http://www.cpm.z80.de/license.html) so I feel safe including the Digital Research portions of the system in this Git repository.
 
+## Before you begin
+
+Installing software onto the Z80-Retro requires copy and pasting hex code from your computer (generally from this repo) into your terminal window. This **will only work successfully if you have hardware flow control enabled and you're using a USB-serial converter that has RTS/CTS flow control pins (many don't!).**
+
 ## BIOS
 
 CP/M is a layered system with, effectivly, a hardware abstraction layer called the BIOS (Basic Input/Output System). This is the only component that needs to be modified to port CP/M to a new system. I've written a BIOS for my system that utilises the ZLoader/ZIOS core functions to provide I/O. In this way the BIOS itself is kept fairly small, maximising the Transient Programme Area (TPA) and reducing the development overhead.
@@ -126,3 +130,15 @@ The file `images/cpm22apps.pkg` contains a collection of the basics and some of 
 + Once into CP/M (having already installed `download.com` as per the previous section) simply paste the contents of `images/cpm22apps.pkg` into the terminal window
 
 Assuming there are no errors you'll have a bunch of common CP/M tools installed on the A drive.
+
+## Other applications
+
+The internet holds a wealth of legacy CP/M tools. You can download these to your system using the download.com file, either individually or concatenating them together into a single file as I've done with cpm22apps.pkg.
+
+I've included a small node programme in the `tools` subdirectory of this repo. This will take any file and convert it into a format suitable of pasting into your terminal window. Assuming you have a recent version of Node.js installed on your computer conversion is as simple as typing the following into a shell/command line window:
+
+```
+node ../path/to/bin2cpmhex.js file.com > dnld.cpm
+```
+
+Read the header of the `bin2cpmhex.js` file for more usage details.
