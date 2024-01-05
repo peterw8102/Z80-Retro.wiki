@@ -12,7 +12,7 @@ picocom --baud 230400 --flow h --databits 8 /dev/tty.usbserial-AQ00K80L
 
 The name of your device will be different! the `--flow` is key here to switching on flow control.
 
-When connecting don't forget that CTA/RTS need to be crossed: the RTS output from the card connects to CTS input on the adaptor and vice-versa.
+When connecting don't forget that CTS/RTS need to be crossed: the RTS output from the card connects to CTS input on the adaptor and vice-versa.
 
 ## Raspberry Pi
 
