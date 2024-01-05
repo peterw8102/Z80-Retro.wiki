@@ -6,7 +6,7 @@ The [Open Source status of CP/M has fairly recently been clarified](http://www.c
 
 Installing software onto the Z80-Retro requires copy and pasting hex code from your computer (generally from this repo) into your terminal window. This **will only work successfully if you have hardware flow control enabled and you're using a USB-serial converter that has RTS/CTS flow control pins (many don't!).**
 
-I use the [DSD TECH USB to TTL Serial Adapter with FTDI Chip](https://amzn.to/3NQyeES) which I got from Amazon and other places. The thing to watch out for is that you have the CTS and RTS signals. Some devices using the same chip don't make these pins available, without them you have no flow control.
+I use the [DSD TECH USB to TTL Serial Adapter with FTDI Chip](https://amzn.to/3NQyeES) which I got from Amazon and other places. The thing to watch out for is that you have the CTS and RTS signals. Some devices using the same chip don't make these pins available, without them you have no flow control. [Read more on my development hardware page](Development-Hardware).
 
 ![61VGH7GQuxL _AC_SL1001_](https://github.com/peterw8102/Z80-Retro/assets/19384677/ccac3950-ec67-4b38-9168-9baddbe60bcf)
 
