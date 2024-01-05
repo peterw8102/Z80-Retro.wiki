@@ -4,7 +4,13 @@ You'll need a serial terminal to talk to the system. This is connected to the SI
 
 ![61VGH7GQuxL _AC_SL1001_](https://github.com/peterw8102/Z80-Retro/assets/19384677/ccac3950-ec67-4b38-9168-9baddbe60bcf)
 
-Make sure you also use terminal emulation software that allows you to enable hardware flow control. This was something of a problem however I found [picocom](https://github.com/npat-efault/picocom) which works perfectly on my Mac and I believe works on other platforms.
+Make sure you also use terminal emulation software that allows you to enable hardware flow control. This was something of a problem however I found [picocom](https://github.com/npat-efault/picocom) which works perfectly on my Mac and I believe works on other platforms. The command I use to start Picocom on the command line **for my Mac** is:
+
+```
+picocom --baud 230400 --flow h --databits 8 /dev/tty.usbserial-AQ00K80L
+```
+
+The name of your device will be different! the `--flow` is key here to switching on flow control.
 
 When connecting don't forget that CTA/RTS need to be crossed: the RTS output from the card connects to CTS input on the adaptor and vice-versa.
 
