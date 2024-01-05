@@ -80,7 +80,7 @@ The values in (braces) are the values correct at time of writing but may change 
 Once you have all this information you can add an entry to the boot menu with:
 
 ```
-WB 3 0:A DD00 2300 F30C 01 CP/M
+WB 1 0:A DD00 2100 F30C 01 CP/M
 ```
 
 Parameters here are:
