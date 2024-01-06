@@ -3,6 +3,12 @@ Getting applications onto a bare metal CP/M box is a challenge faced by anyone l
 ```
 node ../path/to/bin2cpmhex.js prog.com > dnld.cpm
 ```
+
+Full synax
+```
+node bin2cpmhex.js [--minsize=nnn] [--maxsize=nnn] [--excltype=XXX]+ [--userdir] file|directory [file|dir]+
+```
+
 The file `prog.com` is read and a translated output produced suitable for consumption by Grant's download programme. **Note** output is sent to `stdout` so direct it where you want it.
 
 This simple example translates a single file but it can happily generate output for whole directories. The generic syntax is:
@@ -59,7 +65,24 @@ Some archives (those of the RunCPM maintainers for example) user a directory nam
     + 1
       + progU1.com
       + ...
+   + B
+     ...
 ```
+
+To make it easy to use archives in this format specify the `--userdir` command line parameter. With this switch ON a check is made of the name of the direct parent directory of each file. If it's a number and in the range 0-15 then this will be used as the CP/M user number. If not then the default user number will be used.
+
+## Filtering files
+
+Some archives contain much larger files than would be expected in a retro 8 bit system. Examples include very large PDF copies of manuals. Generally these aren't useful and often won't fit on media available to retro machines. My system, for example, partitions an SD card into 4MB logical 'disks'.
+
+Three command line filtering options are available:
+
+| Switch | Description |
+|--------|-------------|
+| --minsize=nnn | exclude any file that is **smaller than nnn KB ** - note kilobytes, not bytes**. So 1MB would be 1024. |
+| --maxsize=nnn | exclude any file that is **bigger than nnn KB ** - note kilobytes, not bytes**. |
+| --excltype=XXX | exclude eny files with this file extension. For example `--excltype=pdf` would exclude a file called `MANUAL.PDF`. XXX is case insensitive. You can have multiple instances of this parameter for different extensions |
+
 
 ## Patching a single file
 
