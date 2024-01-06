@@ -143,10 +143,33 @@ Assuming there are no errors you'll have a bunch of common CP/M tools installed 
 
 The internet holds a wealth of legacy CP/M tools. You can download these to your system using the download.com file, either individually or concatenating them together into a single file as I've done with cpm22apps.pkg.
 
-I've included a small node programme in the `tools` subdirectory of this repo. This will take any file and convert it into a format suitable of pasting into your terminal window. Assuming you have a recent version of Node.js installed on your computer conversion is as simple as typing the following into a shell/command line window:
+I've included a small node programme in the `tools` subdirectory of this repo. This will take any file or directory of files and convert it/them into a format suitable of pasting into your terminal window using the `download` tool. Assuming you have a recent version of Node.js installed on your computer conversion is as simple as typing the following into a shell/command line window:
 
 ```
 node ../path/to/bin2cpmhex.js file.com > dnld.cpm
 ```
 
-Read the header of the `bin2cpmhex.js` file for more usage details.
+`bin2cpmhex` takes one or more files or
+directory names and creates a stream of hex data and `download.com`
+command lines, sent to stdout. Generally redirect this into a
+file and you have a package that can be easily imported into
+a CP/M computer with the download.com executable installed.
+
+If a file with a '.hex' extension is seen this is taken as an
+Intel hex form of a CP/M .com file. The output is renamed
+to the .com version and the hex data extracted and assumed to
+to load from 100h
+
+Output format is:
+```
+A:DOWNLOAD fname
+U0
+:{hexdata}
+>LLCC
+```
+Where:
+ + `{hexdata}` is a sequence of hex character pairs (one per byte)
+ + `LL` is the lower 8 bits of a count of all the bytes in the hexdata set (size of binary)
+ + `CC` is the checksum, calculated by adding every byte in the hexdata set and taking the least significant 8 bits.
+
+Where more than one file is included in the package the above format is repeated for each file.
