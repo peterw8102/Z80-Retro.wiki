@@ -20,6 +20,7 @@
   + [Boot process](ZLoader-Boot-Process)
   + [Switches](ZLoader-Configuration-Switches)
   + [Commands](ZLoader-Commands)
+  + [Soft Switches](Configuration)
   + [Memory management](Memory-Management)
 + [CP/M](CPM)
   + [Installing](Installing-CPM)
