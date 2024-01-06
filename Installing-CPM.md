@@ -105,7 +105,7 @@ Assuming you have the parameters right you now have a functional CP/M system. Yo
 
 ## Install `download.com`
 
-The first application you'll want to install is Grant Searle's `download.com`, the use of which allows you to bootstrap any other application. Get hold of `download.hex`, which is an Intel Hex version of `download.com` (this is currently available in the `cpmtools` directory).
+The first application you'll want to install is Grant Searle's `download.com`, the use of which allows you to bootstrap any other application. Get hold of `download.hex`, which is an Intel Hex version of `download.com`. [This is currently available in the `cpmtools` directory](https://github.com/peterw8102/Z80-Retro/blob/master/cpmtools/download.hex).
 
 Start up Zloader and do the following:
 
