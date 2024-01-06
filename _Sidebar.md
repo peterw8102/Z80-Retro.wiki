@@ -33,4 +33,5 @@
 
 ## Tools
 + [Font Editor](Font-Editor)
++ [bin2cpmhex.js](bin2cpmhex.js)
 + [Third Party Tools](Third-Party-Tools)
