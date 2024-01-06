@@ -79,11 +79,11 @@ Some archives contain much larger files than would be expected in a retro 8 bit 
 Three command line filtering options are available:
 
 <table>
-  <thead><tr style="width:200px" scope="col"><th>Switch</th><th scope="col">Description</th></tr></thead>
+  <thead><tr scope="col"><th>Switch</th><th scope="col" width="85%">Description</th></tr></thead>
   <tbody>
-    <tr><td><div style="width:400px;white-space:pre">--minsize=nnn</div></td><td>exclude any file that is **smaller than nnn KB - **note kilobytes, not bytes**. So 1MB would be 1024.</td></tr>
-    <tr><td style="white-space:pre">--maxsize=nnn</td><td>exclude any file that is **bigger than nnn KB - **note kilobytes, not bytes**.</td></tr>
-    <tr><td style="white-space:pre">--excltype=XXX</td><td>exclude eny files with this file extension. For example `--excltype=pdf` would exclude a file called `MANUAL.PDF`. XXX is case insensitive. You can have multiple instances of this parameter for different extensions</td></tr>
+    <tr><td>--minsize=nnn</td><td>exclude any file that is **smaller than nnn KB - **note kilobytes, not bytes**. So 1MB would be 1024.</td></tr>
+    <tr><td>--maxsize=nnn</td><td>exclude any file that is **bigger than nnn KB - **note kilobytes, not bytes**.</td></tr>
+    <tr><td>--excltype=XXX</td><td>exclude eny files with this file extension. For example `--excltype=pdf` would exclude a file called `MANUAL.PDF`. XXX is case insensitive. You can have multiple instances of this parameter for different extensions</td></tr>
   </tbody>
 </table>
 
