@@ -28,12 +28,12 @@ Output format for an individual file is:
 ```
 A:DOWNLOAD fname
 
-U{uu}
+U{X}
 :{hexdata}
 >LLCC
 ```
 Where:
- + `{uu}` is the CP/M user number (0-15). The default is 0. See command line options for changing this.
+ + `{X}` is the CP/M user number (0-15) in hex (so single character 0-F). The default is 0. See command line options for changing this.
  + `{hexdata}` is a sequence of hex character pairs (one per byte)
  + `LL` is the lower 8 bits of a count of all the bytes in the hexdata set (size of binary)
  + `CC` is the checksum, calculated by adding every byte in the hexdata set and taking the least significant 8 bits.
