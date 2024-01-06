@@ -135,7 +135,7 @@ The file `images/cpm22apps.pkg` contains a collection of the basics and some of 
 **NOTE:** for download to work effectively you **will need hardware flow control enabled in your terminal emulator**.
 
 + Start CP/M from Zloader with the `bos n` command
-+ Once into CP/M (having already installed `download.com` as per the previous section) simply paste the contents of `images/cpm22apps.pkg` into the terminal window
++ Once into CP/M (having already installed `download.com` as per the previous section) simply paste the contents of `images/cpm22apps.pkg` into the terminal window. **Note: at the `a>` prompt *paste* the contents of the file. Do **not** type the word `download` or anything before pasting the file.
 
 Assuming there are no errors you'll have a bunch of common CP/M tools installed on the A drive.
 
