@@ -11,8 +11,8 @@ Table 1 shows commands available in the 'default' (on boot) mode, table 2 shows 
 | BOS?            | List executable images registered on the SDCard | 3 |
 | BOS [n]         | Boot one of the SDCard images (default to the first image) | 4 |
 | BOS- [n]        | As BOS but don't execute the loaded code |
-| C               | Show configuration parameters stored in the RTC NVRAM |
-| C n=i           | Set config parameter n to value i, which can be 0/1/YES/NO |
+| C               | Show configuration parameters stored in the RTC NVRAM. [See soft switches](Configuration)  |
+| C n=i           | Set config parameter n to value i, which can be 0/1/YES/NO. [See soft switches](Configuration) |
 | CONS [0\|1]      | Switch to either SIO port A [0] or the Video Card/Omega [1] as console |
 | DI [addr]       | Disassemble from `addr` or next block if ommitted |
 | DM [addr]       | Display memory block |
