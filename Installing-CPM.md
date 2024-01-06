@@ -84,7 +84,7 @@ WB 1 0:A DD00 2100 F30C 01 CP/M
 ```
 
 Parameters here are:
-+ `3`: the unique ID for this image, as selected above. There will be an error if there's already an image with this ID.
++ `1`: the unique ID for this image, as selected above. There will be an error if there's already an image with this ID (see below).
 + `0:A`: Where to load the image from the SDCard. Should match where you placed CP/M in the last section.
 + `DD00`: Where to place loaded data in application memory
 + `2100`: The number of bytes to load into memory
@@ -92,10 +92,14 @@ Parameters here are:
 + `01`: Flag byte (see below)
 + `CP/M`: The name of this application. Maximum 8 characters
 
-The flag byte is a bitmask:
+**The unique ID is an 8 bit number. You can boot a specific image using `BOS n` where `n` is the unique ID you assigned in this command. If you want to *automatically* boot into an operating system, for example CP/M, use `1` as the ID and [DIP Switches correctly to auto-boot from the SDCard](ZLoader-Configuration-Switches).**
+
+**The flag byte is a bitmask:**
 
 + bit 0: Whether this application uses ZIOS (CP/M does)
 + bit 1: Whether ZIOS should intercept `break` characters to return to Zloader. No for CP/M
+
+
 
 Assuming you have the parameters right you now have a functional CP/M system. You can test that it works by using the Zloader `bos X` command where `X` is the ID that you used in the WB command above.
 
