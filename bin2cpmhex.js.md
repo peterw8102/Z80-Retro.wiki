@@ -21,16 +21,45 @@ In this way `bin2cpmhex.js` can bulk convert files ready for CP/M.
 Output format for an individual file is:
 ```
 A:DOWNLOAD fname
-U0
+U{uu}
 :{hexdata}
 >LLCC
 ```
 Where:
+ + `{uu}` is the CP/M user number (0-15). The default is 0. See command line options for changing this.
  + `{hexdata}` is a sequence of hex character pairs (one per byte)
  + `LL` is the lower 8 bits of a count of all the bytes in the hexdata set (size of binary)
  + `CC` is the checksum, calculated by adding every byte in the hexdata set and taking the least significant 8 bits.
 
 Where more than one file is included in the package the above format is repeated for each file.
+
+## User number
+
+CP/M has the concept of a user number, or user area. These are roughly analogous to 16 sub directories on each disk. Some CCP extensions allow these to be assigned aliases to make the analogy more natural for users of more modern systems.
+
+The `download.com` programme allows a download to specify a user area in the form of `Unn`, where nn is the target user number. This value appears on the first line of the data sent to download. See the example format above, `U{uu}`.
+
+By default `bin2cpmhex` will set the user number to zero, which is the default. This can be change in two ways.
+
+### Changing the default user number.
+
+Specify `--defuser=n` on the command line to make all files load into that user area rather than area zero.
+
+### Setting the user number from the path
+
+Some archives (those of the RunCPM maintainers for example) user a directory name as the user number. So you might find something like the following in an archive:
+
+```
+  + A
+    + 0
+      + prog1.com
+      + prog2.com
+      + data1.txt
+      + ...
+    + 1
+      + progU1.com
+      + ...
+```
 
 ## Patching a single file
 
