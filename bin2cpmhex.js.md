@@ -4,17 +4,12 @@ Getting applications onto a bare metal CP/M box is a challenge faced by anyone l
 node ../path/to/bin2cpmhex.js prog.com > dnld.cpm
 ```
 
-Full synax
-```
-node bin2cpmhex.js [--minsize=nnn] [--maxsize=nnn] [--excltype=XXX]+ [--userdir] file|directory [file|dir]+
-```
-
 The file `prog.com` is read and a translated output produced suitable for consumption by Grant's download programme. **Note** output is sent to `stdout` so direct it where you want it.
 
 This simple example translates a single file but it can happily generate output for whole directories. The generic syntax is:
 
 ```
-bin2cpmhex.js file_or_directory [file_or_directory...]
+node bin2cpmhex.js [--minsize=nnn] [--maxsize=nnn] [--excltype=XXX]+ [--userdir] file|directory [file|dir]+
 ```
 
 + **Files**
@@ -44,7 +39,7 @@ Where more than one file is included in the package the above format is repeated
 
 CP/M has the concept of a user number, or user area. These are roughly analogous to 16 sub directories on each disk. Some CCP extensions allow these to be assigned aliases to make the analogy more natural for users of more modern systems.
 
-The `download.com` programme allows a download to specify a user area in the form of `Unn`, where nn is the target user number. This value appears on the first line of the data sent to download. See the example format above, `U{uu}`.
+The `download.com` programme allows a download to specify a user area in the form of `Ux`, where 'x' is the target user number as a single hex digit (0-F). This value appears before the ':' which marks the start of hex data. Any other characters before the ':' colon are ignored. See the example format above, `U{X}`.
 
 By default `bin2cpmhex` will set the user number to zero, which is the default. This can be change in two ways.
 
@@ -54,7 +49,7 @@ Specify `--defuser=n` on the command line to make all files load into that user 
 
 ### Setting the user number from the path
 
-Some archives (those of the RunCPM maintainers for example) user a directory name as the user number. So you might find something like the following in an archive:
+Some archives (those of the RunCPM maintainers for example) use a directory name as the user number. So you might find something like the following in an archive:
 
 ```
   + A
