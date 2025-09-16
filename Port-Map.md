@@ -132,7 +132,7 @@ The keyboard is accessed through port C4 which operates as both a latched output
 
 1. The input select control changes the data that appears on the `COL0` input line. If this bit is set to zero then the `COL0` input reflects the `Column 0` value from the MSX keyboard. If it is set to one then ARDY line from the SN76489 sound chip. Polling this bit allows the processor to determine when the sound chip is ready to receive more data (the sounds chip is very slow).
 
-2. The Omega MSX keyboard is a fairly simple matrix. There are 9 *rows*, each row contains 8 switches. The processor can read the state of all switches in one row by writing a row number (0-9) to bits 0-3 of port C4h (which is latched) *and then* reading the value of the 8 switches by reading from port C4h. Please bear in mind note 1 above for the column 0 status. To see the layout of the keys on the keyboard, [refer to the Omega MSX keyboard schematic](https://github.com/skiselev/omega/blob/master/Keyboard/KiCad/Omega-Keyboard-Schematic-1.1.pdf)
+2. The Omega MSX keyboard is a fairly simple matrix. There are 9 *rows*, each row contains 8 switches. The processor can read the state of all switches in one row by writing a row number (0-9) to bits 0-3 of port C4h (which is latched) *and then* reading the value of the 8 switches by reading from port C4h. Please bear in mind note 1 above for the column 0 status. To see the layout of the keys on the keyboard, [refer to the Omega MSX keyboard schematic](https://github.com/skiselev/omega/blob/master/Keyboard/KiCad/Omega-Keyboard-Schematic-1.1.pdf) and [here for a more user friendly description](Keyboard_Layout)
 
 ### Port C4h (input)
 
