@@ -7,7 +7,7 @@ The Omega MSX keyboard is a fairly simple matrix. There are 9 rows, each row con
 | 2 |b|a|MENU|/|.|,|`|'|
 | 3 |j|i|h|g|f|e|d|c|
 | 4 |r|q|p|o|n|m|l|k|
-| 5 |r|q|p|o|n|m|l|k|
+| 5 |z|y|x|w|v|u|t|s|
 | 6 |F3|F2|F1|FN1|LOCK|OPT|CTRL|SHIFT|
 | 7 |CR|FN2|BS|PGDN|TAB|ESC|F5|F4|
 | 8 |RIGHT|DOWN|UP|LEFT|DEL|HOME|PGUP|SPC|
