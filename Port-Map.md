@@ -136,7 +136,11 @@ The keyboard is accessed through port C4 which operates as both a latched output
 
 ### Port C4h (input)
 
-Having written a row number to port C4h the software should read back the value from C4h which will yield the state of the 8 switches on that row (COL0-COL7). *Note* As stated, when writing to this port with a row number the MSB (bit 7) must be a zero. If it isn't then the COL0 signal will be set to return the state of the sound chip.
+Having written a row number to port C4h the software should read back the value from C4h which will yield the state of the 8 switches on that row (COL0-COL7).
+
+**Note[1]** A pressed switch is represented as a '0' in the relevant bit of the returned byte.
+
+**Note[2]** As stated, when writing to this port with a row number the MSB (bit 7) must be a zero. If it isn't then the COL0 signal will be set to return the state of the sound chip.
 
 ### Port C5h (output)
 
