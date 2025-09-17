@@ -13,3 +13,5 @@ The Omega MSX keyboard is a fairly simple matrix. There are 9 rows, each row con
 | 8 |RIGHT|DOWN|UP|LEFT|DEL|HOME|PGUP|SPC|
 
 `Col n` represents _bit n_ in the value polled back from inout fort C4h.
+
+A pressed key in this matrix is represented by a '0' in the relevant bit in the row value. If no keys are pressed in a polled row then 0xFF is returned.
