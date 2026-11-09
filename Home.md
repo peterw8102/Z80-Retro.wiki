@@ -20,7 +20,7 @@ Hardware pages:
 Software pages:
 + [ZLib](ZLib)
 + [ZIOS](ZIOS)
-+ [ZLoader](ZLoader)
++ [ZLoader](ZLoader-and-ZIOS)
 + [CP/M](CPM)
 + [Microsoft Basic](Microsoft-Basic)
 
