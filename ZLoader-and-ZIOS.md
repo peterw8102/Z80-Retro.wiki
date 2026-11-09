@@ -27,8 +27,8 @@ Topics:
 
 **Status**: ZLoader is an evolving application that's grown somewhat along with the hardware. It needs a fairly thorough restructure and simplification so expect changes! There are a number of features that are required but not yet available:
 
-+ [ ] Code to write to/manage SDCard data (currently it can read data in a specific format)
-+ [ ] Replace the Interrupt Mode 0 (IM0) interrupt model with a mode 2 (IM2) vectored interrupts
-+ [ ] Make use of the CTC
++ [X] Code to write to/manage SDCard data (currently it can read data in a specific format)
++ [X] Replace the Interrupt Mode 0 (IM0) interrupt model with a mode 2 (IM2) vectored interrupts
++ [X] Make use of the CTC
 + [X] Add support for the second SDCard
 
