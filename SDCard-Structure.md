@@ -2,7 +2,7 @@ SDCards are physically addressed as an array of 512 byte blocks. Depending on th
 
 **Header/Boot Table**
 
-The first block on the SDCard is used by ZIOS to store an image directory. This is a fixed sized structure containing 16 entries (ENTRIES), each entry is 23 bytes in size (ENTSIZE). The structure and sizes are defined in [zloader/cmdsdboot.asm](zloader/cmdsdboot.asm).
+The first block on the SDCard is used by ZIOS to store an image directory. This is a fixed sized structure containing 16 entries (ENTRIES), each entry is 23 bytes in size (ENTSIZE). The structure and sizes are defined in [zloader/cmdsdboot.asm](https://github.com/peterw8102/Z80-Retro/blob/master/zloader/cmdsdboot.asm).
 
 The structure is flexible and allows an image to be booted from any location on the SDCard. This structure and the boot process is completely independent of the 4MB logical disk structures discussed elsewhere in ZIOS. For example, it's perfectly possible to load an OS from somewhere on an SDCard and have that OS take over management of the entire SDCard.
 
