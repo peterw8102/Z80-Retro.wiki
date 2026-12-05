@@ -9,7 +9,7 @@ The structure is flexible and allows an image to be booted from any location on 
 Each record in the boot table has the following structure:
 
 |Offset  |Name       |Size|Description|
-|------- |-----------|----|-----------|
+|:-----: |-----------|:--:|-----------|
 |  00h   | TYPE      | 1  | 0: unused, 1: used, 2: ZIOS partition |
 |  01h   | ID        | 1  | Unique numeric ID for this boot entry |
 |  02h   | NAME      | 8  | Friendly name for this image |
