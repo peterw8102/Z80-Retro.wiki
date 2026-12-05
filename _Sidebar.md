@@ -20,7 +20,7 @@
   + [Boot process](ZLoader-Boot-Process)
   + [Switches](ZLoader-Configuration-Switches)
   + [Commands](ZLoader-Commands)
-    + [Write Image (WI)](ZLoader-Commands-WI)
+    + [Write Image (WB)](ZLoader-Commands-WB)
   + [Soft Switches](Configuration)
   + [Memory management](Memory-Management)
   + [SD Card Structure](SDCard-Structure)
