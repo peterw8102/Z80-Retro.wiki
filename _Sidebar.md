@@ -22,6 +22,7 @@
   + [Commands](ZLoader-Commands)
   + [Soft Switches](Configuration)
   + [Memory management](Memory-Management)
+  + [SD Card Structure](SDCard-Structure)
 + [CP/M](CPM)
   + [Installing](Installing-CPM)
   + [Building](Building-CPM)
