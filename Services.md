@@ -79,3 +79,27 @@ You can write applications that don't use these services in which case when thos
 
 + 0 - device 0 is SIO port A - the usual port to which a terminal is connected
 + 1 - device 1 is the VDU/Omega keyboard combination
+
+## Service 12
+
+| | |
+|-------|--------|
+| Name | Set SDCard operation DMA address |
+| Parameters | `HL` - The address in the application space |
+| Return | None |
+
+Set the address of the disk buffer in application space in which data for SD Card read and write operations come from or go to. Note that all SDCard operations operate on 512 byte blocks so the application needs to ensure that this address leaves sufficient space  for the buffer before the end of memory.
+
+## Service 13
+
+| | |
+|-------|--------|
+| Name | Block write to virtual, mapped SD card address. |
+| Parameters | `HL` - The virtual disk number (values 0-15)<br/>`DE` - The block offset into the virtual disk. 0-2000h for 4M logical devices |
+| Return | None |
+
+ZIOS will load the specified 512 byte block into the currently configured disk DMA buffer ([set using service 12](#service-12)).
+
+Note that the only the lower nibble of HL is used for the virtual disk number with the other bits ignored and not checked. A value of 0011h for HL is the same as 0001h (i.e. virtual disk 1).
+
+The Upper 3 bits of DE are ignored and not checked.
